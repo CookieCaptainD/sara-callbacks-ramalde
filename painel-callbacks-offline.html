@@ -162,7 +162,7 @@ h1, h2, h3, p { margin: 0; }
   color: var(--ink-2); margin-bottom: 20px; display: flex; align-items: center; gap: 12px;
 }
 .panel-card h2::after, .sec-head h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field-grid { display: grid; grid-template-columns: 1fr; gap: 16px; max-width: 520px; }
 .field { display: flex; flex-direction: column; gap: 8px; }
 .field span, .file-label {
   font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3);
@@ -384,7 +384,6 @@ tbody tr:hover td { background: color-mix(in srgb, var(--ink) 3%, transparent); 
             <h2>01 / Identificação</h2>
             <div class="field-grid">
               <label class="field"><span>Nome da USF</span><input id="nome-usf" type="text" autocomplete="organization" placeholder="Ex.: USF Ramalde"></label>
-              <label class="field"><span>Local</span><input id="local-usf" type="text" autocomplete="address-level2" placeholder="Ex.: Porto"></label>
             </div>
             <div class="file-zone">
               <label class="file-label" for="ficheiro">02 / Ficheiro Excel</label>
@@ -684,16 +683,14 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     const f = e.target.files && e.target.files[0];
     if (!f) return;
     const nome = ($('#nome-usf').value || '').trim();
-    const local = ($('#local-usf').value || '').trim();
     $('#erro').textContent = '';
     if (!nome) { $('#erro').textContent = 'Indique o nome da USF.'; return; }
-    if (!local) { $('#erro').textContent = 'Indique o local da USF.'; return; }
     const leitor = new FileReader();
     leitor.onload = (ev) => {
       try {
         const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
         DADOS = processar(wb);
-        DADOS.nome = nome; DADOS.local = local; DADOS.ficheiro = f.name;
+        DADOS.nome = nome; DADOS.ficheiro = f.name;
         $('#entrada').hidden = true;
         $('#painel').hidden = false;
         document.body.classList.add('tem-dados');
@@ -769,9 +766,10 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   function renderPainel() {
     if (!DADOS) return;
     const d = DADOS;
-    $('#rodape-usf').innerHTML = '<span>Unidade <b>' + esc(d.nome) + '</b></span><span>Local <b>' + esc(d.local) + '</b></span><span>Ficheiro <b>' + esc(d.ficheiro) + '</b></span><span>Período <b>' + esc(d.periodo.min.toISOString().slice(0, 10)) + ' — ' + esc(d.periodo.max.toISOString().slice(0, 10)) + '</b></span>';
+    const metaLocal = d.local ? '<span>Local <b>' + esc(d.local) + '</b></span>' : '';
+    $('#rodape-usf').innerHTML = '<span>Unidade <b>' + esc(d.nome) + '</b></span>' + metaLocal + '<span>Ficheiro <b>' + esc(d.ficheiro) + '</b></span><span>Período <b>' + esc(d.periodo.min.toISOString().slice(0, 10)) + ' — ' + esc(d.periodo.max.toISOString().slice(0, 10)) + '</b></span>';
     $('#titulo-usf').textContent = d.nome;
-    $('#sub-usf').textContent = d.local + ' / ' + d.ficheiro;
+    $('#sub-usf').textContent = d.ficheiro || '';
     const periodo = d.periodo.min.toISOString().slice(0, 10) + ' — ' + d.periodo.max.toISOString().slice(0, 10);
     $('#kpis').innerHTML = [
       ['01', fmt(d.total), 'Chamadas registadas', periodo],
@@ -847,7 +845,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       document.body.classList.add('tem-dados');
       // Pre-fill inputs
       if ($('#nome-usf')) $('#nome-usf').value = d.nome || '';
-      if ($('#local-usf')) $('#local-usf').value = d.local || '';
+      if ($('#local-usf') && d.local) $('#local-usf').value = d.local;
     } catch (e) { /* ignore */ }
   }
 
