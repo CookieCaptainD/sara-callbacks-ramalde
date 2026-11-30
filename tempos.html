@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Análise dos callbacks da central telefónica da USF Ramalde — dados SARA, janeiro a julho de 2026.">
+<title>Tempos de resolução — Callbacks SARA · USF Ramalde</title>
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/vendor/plotly-cartesian.min.js"></script>
+<script defer src="assets/dados.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body data-page="tempos">
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">USF Ramalde<span>Callbacks SARA · 2026</span></div>
+    <nav><a href="index.html" data-page="index">Resumo executivo</a><a href="procura.html" data-page="procura">Procura e padrão temporal</a><a href="agentes.html" data-page="agentes">Profissionais e carga</a><a href="tempos.html" data-page="tempos" class="ativo">Tempos de resolução</a><a href="utentes.html" data-page="utentes">Utentes e recorrência</a><a href="qualidade.html" data-page="qualidade">Qualidade e anomalias</a></nav>
+    <div class="rodape">Fonte: export SARA<br>9 156 chamadas · jan–jul 2026<br>Sem dados pessoais</div>
+  </aside>
+  <main>
+
+    <div class="page-head"><div><h1>Tempos de resolução</h1><div class="sub">Intervalo entre Criação e Momento Estado, em minutos.</div></div></div>
+<div class="kpi-strip" id="kpis"><div class="carregando">A carregar indicadores…</div></div>
+<section class="bloco"><div class="grid2">
+  <div class="painel"><h3>Distribuição das durações</h3><p class="nota">Classes em minutos; a última inclui valores acima de 120 min.</p><div id="chart-duracoes" class="chart"></div></div>
+  <div class="painel"><h3>Percentis</h3><p class="nota">P50, P75, P90, P95 e P99 sobre 9 156 resoluções.</p><div id="chart-percentis" class="chart"></div></div>
+</div></section>
+<section class="bloco"><div class="grid2">
+  <div class="painel"><h3>Por categoria</h3><p class="nota">Mediana e P90 por categoria de chamada.</p><div id="chart-tempos-cat" class="chart"></div></div>
+  <div class="painel"><h3>Por profissional</h3><p class="nota">Mediana e P90 por mecanográfico; escala logarítmica por causa da cauda.</p><div id="chart-tempos-ag" class="chart"></div></div>
+</div></section>
+<section class="bloco"><h2>Conclusões</h2><div class="conclusoes" id="conclusoes"></div></section>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Análise dos callbacks da central telefónica da USF Ramalde — dados SARA, janeiro a julho de 2026.">
+<title>Resumo executivo — Callbacks SARA · USF Ramalde</title>
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/vendor/plotly-cartesian.min.js"></script>
+<script defer src="assets/dados.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body data-page="index">
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">USF Ramalde<span>Callbacks SARA · 2026</span></div>
+    <nav><a href="index.html" data-page="index" class="ativo">Resumo executivo</a><a href="procura.html" data-page="procura">Procura e padrão temporal</a><a href="agentes.html" data-page="agentes">Profissionais e carga</a><a href="tempos.html" data-page="tempos">Tempos de resolução</a><a href="utentes.html" data-page="utentes">Utentes e recorrência</a><a href="qualidade.html" data-page="qualidade">Qualidade e anomalias</a></nav>
+    <div class="rodape">Fonte: export SARA<br>9 156 chamadas · jan–jul 2026<br>Sem dados pessoais</div>
+  </aside>
+  <main>
+
+    <div class="page-head"><div><h1>Resumo executivo</h1><div class="sub">9 156 chamadas da central SARA — números, limites e decisões.</div></div></div>
+<div class="kpi-strip" id="kpis"><div class="carregando">A carregar indicadores…</div></div>
+<section class="bloco"><h2>Volume diário</h2>
+  <div class="painel"><h3>Chamadas por dia</h3><p class="nota">Série diária de 02-01 a 03-07-2026. Denominador: 126 dias com registo. Sem extrapolação.</p><div id="chart-serie" class="chart alta"></div></div>
+</section>
+<section class="bloco"><h2>Composição</h2><div class="grid2">
+  <div class="painel"><h3>Categorias</h3><p class="nota">Percentagem sobre 9 156 chamadas. "(vazio)" são 603 registos sem categoria.</p><div id="chart-categorias" class="chart"></div></div>
+  <div class="painel"><h3>Estado</h3><p class="nota">Fechado, Aberto e unsuccessful — denominador 9 156.</p><div id="chart-estado" class="chart"></div></div>
+</div></section>
+<section class="bloco"><h2>Conclusões</h2><div class="conclusoes" id="conclusoes"></div></section>
+  </main>
+</div>
+</body>
+</html>

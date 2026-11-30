@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Análise dos callbacks da central telefónica da USF Ramalde — dados SARA, janeiro a julho de 2026.">
+<title>Utentes e recorrência — Callbacks SARA · USF Ramalde</title>
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/vendor/plotly-cartesian.min.js"></script>
+<script defer src="assets/dados.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body data-page="utentes">
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">USF Ramalde<span>Callbacks SARA · 2026</span></div>
+    <nav><a href="index.html" data-page="index">Resumo executivo</a><a href="procura.html" data-page="procura">Procura e padrão temporal</a><a href="agentes.html" data-page="agentes">Profissionais e carga</a><a href="tempos.html" data-page="tempos">Tempos de resolução</a><a href="utentes.html" data-page="utentes" class="ativo">Utentes e recorrência</a><a href="qualidade.html" data-page="qualidade">Qualidade e anomalias</a></nav>
+    <div class="rodape">Fonte: export SARA<br>9 156 chamadas · jan–jul 2026<br>Sem dados pessoais</div>
+  </aside>
+  <main>
+
+    <div class="page-head"><div><h1>Utentes e recorrência</h1><div class="sub">Agregados anónimos — nenhum número de utente é apresentado.</div></div></div>
+<div class="kpi-strip" id="kpis"><div class="carregando">A carregar indicadores…</div></div>
+<section class="bloco"><div class="grid2">
+  <div class="painel"><h3>Callbacks por utente</h3><p class="nota">Número de registos por utente (agregado); sem identificação individual.</p><div id="chart-recorrencia" class="chart"></div></div>
+  <div class="painel"><h3>Leitura</h3><div id="utentes-leitura"></div></div>
+</div></section>
+<section class="bloco"><h2>Conclusões</h2><div class="conclusoes" id="conclusoes"></div></section>
+  </main>
+</div>
+</body>
+</html>

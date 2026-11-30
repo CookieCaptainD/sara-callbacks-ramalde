@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Análise dos callbacks da central telefónica da USF Ramalde — dados SARA, janeiro a julho de 2026.">
+<title>Profissionais e carga — Callbacks SARA · USF Ramalde</title>
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/vendor/plotly-cartesian.min.js"></script>
+<script defer src="assets/dados.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body data-page="agentes">
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">USF Ramalde<span>Callbacks SARA · 2026</span></div>
+    <nav><a href="index.html" data-page="index">Resumo executivo</a><a href="procura.html" data-page="procura">Procura e padrão temporal</a><a href="agentes.html" data-page="agentes" class="ativo">Profissionais e carga</a><a href="tempos.html" data-page="tempos">Tempos de resolução</a><a href="utentes.html" data-page="utentes">Utentes e recorrência</a><a href="qualidade.html" data-page="qualidade">Qualidade e anomalias</a></nav>
+    <div class="rodape">Fonte: export SARA<br>9 156 chamadas · jan–jul 2026<br>Sem dados pessoais</div>
+  </aside>
+  <main>
+
+    <div class="page-head"><div><h1>Profissionais e carga</h1><div class="sub">Identificação por número mecanográfico (dígitos do email do agente).</div></div></div>
+<div class="kpi-strip" id="kpis"><div class="carregando">A carregar indicadores…</div></div>
+<section class="bloco"><div class="painel"><h3>Chamadas por profissional</h3><p class="nota">Barra com fechadas e em curso/outras. "(sem número)" = 300 registos sem agente.</p><div id="chart-agente" class="chart alta"></div></div></section>
+<section class="bloco"><div class="painel"><h3>Desempenho por mecanográfico</h3><p class="nota">Mediana e P90 em minutos. Denominador por agente na coluna n.</p><div class="tabela-wrap" style="padding:10px"><table><thead><tr><th>Mecanográfico</th><th class="num">n</th><th class="num">Fechadas</th><th class="num">%</th><th class="num">Mediana min</th><th class="num">P90 min</th><th class="num">Máx min</th><th class="num">Dias ativos</th><th>Hora pico</th></tr></thead><tbody id="tabela-agentes"></tbody></table></div></div></section>
+<section class="bloco"><h2>Conclusões</h2><div class="conclusoes" id="conclusoes"></div></section>
+  </main>
+</div>
+</body>
+</html>

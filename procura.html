@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Análise dos callbacks da central telefónica da USF Ramalde — dados SARA, janeiro a julho de 2026.">
+<title>Procura e padrão temporal — Callbacks SARA · USF Ramalde</title>
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/vendor/plotly-cartesian.min.js"></script>
+<script defer src="assets/dados.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body data-page="procura">
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">USF Ramalde<span>Callbacks SARA · 2026</span></div>
+    <nav><a href="index.html" data-page="index">Resumo executivo</a><a href="procura.html" data-page="procura" class="ativo">Procura e padrão temporal</a><a href="agentes.html" data-page="agentes">Profissionais e carga</a><a href="tempos.html" data-page="tempos">Tempos de resolução</a><a href="utentes.html" data-page="utentes">Utentes e recorrência</a><a href="qualidade.html" data-page="qualidade">Qualidade e anomalias</a></nav>
+    <div class="rodape">Fonte: export SARA<br>9 156 chamadas · jan–jul 2026<br>Sem dados pessoais</div>
+  </aside>
+  <main>
+
+    <div class="page-head"><div><h1>Procura e padrão temporal</h1><div class="sub">Quando as chamadas chegam à central.</div></div></div>
+<div class="kpi-strip" id="kpis"><div class="carregando">A carregar indicadores…</div></div>
+<section class="bloco"><div class="grid2">
+  <div class="painel"><h3>Por hora do dia</h3><p class="nota">Total de chamadas por hora de criação.</p><div id="chart-hora" class="chart"></div></div>
+  <div class="painel"><h3>Por dia da semana</h3><p class="nota">Segunda a sexta; fim de semana sem registos.</p><div id="chart-dia-semana" class="chart"></div></div>
+</div></section>
+<section class="bloco"><div class="painel"><h3>Hora × dia da semana</h3><p class="nota">Intensidade de chamadas; combinações sem registo aparecem vazias.</p><div id="chart-heatmap" class="chart alta"></div></div></section>
+<section class="bloco"><div class="grid2">
+  <div class="painel"><h3>Por mês</h3><p class="nota">Julho está parcial (até 03-07).</p><div id="chart-mes" class="chart"></div></div>
+  <div class="painel"><h3>Top 10 dias</h3><div class="tabela-wrap" style="padding:10px"><table><thead><tr><th>Data</th><th class="num">Chamadas</th></tr></thead><tbody id="tabela-top-dias"></tbody></table></div></div>
+</div></section>
+<section class="bloco"><h2>Conclusões</h2><div class="conclusoes" id="conclusoes"></div></section>
+  </main>
+</div>
+</body>
+</html>

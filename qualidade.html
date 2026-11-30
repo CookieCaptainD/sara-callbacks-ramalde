@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Análise dos callbacks da central telefónica da USF Ramalde — dados SARA, janeiro a julho de 2026.">
+<title>Qualidade e anomalias — Callbacks SARA · USF Ramalde</title>
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/vendor/plotly-cartesian.min.js"></script>
+<script defer src="assets/dados.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body data-page="qualidade">
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">USF Ramalde<span>Callbacks SARA · 2026</span></div>
+    <nav><a href="index.html" data-page="index">Resumo executivo</a><a href="procura.html" data-page="procura">Procura e padrão temporal</a><a href="agentes.html" data-page="agentes">Profissionais e carga</a><a href="tempos.html" data-page="tempos">Tempos de resolução</a><a href="utentes.html" data-page="utentes">Utentes e recorrência</a><a href="qualidade.html" data-page="qualidade" class="ativo">Qualidade e anomalias</a></nav>
+    <div class="rodape">Fonte: export SARA<br>9 156 chamadas · jan–jul 2026<br>Sem dados pessoais</div>
+  </aside>
+  <main>
+
+    <div class="page-head"><div><h1>Qualidade e anomalias</h1><div class="sub">O que o export não regista, o que está incompleto e o que é atípico.</div></div></div>
+<div class="kpi-strip" id="kpis"><div class="carregando">A carregar indicadores…</div></div>
+<section class="bloco"><div class="painel"><h3>Campos com valores em falta</h3><p class="nota">Contagem de nulos por coluna sobre 9 156 registos válidos.</p><div id="chart-nulos" class="chart"></div></div></section>
+<section class="bloco"><div class="grid2">
+  <div class="painel"><h3>Indicadores de qualidade</h3><div class="tabela-wrap" style="padding:10px"><table><thead><tr><th>Indicador</th><th class="num">Valor</th></tr></thead><tbody id="tabela-qualidade"></tbody></table></div></div>
+  <div class="painel"><h3>Nota metodológica</h3><div id="qualidade-nota"></div></div>
+</div></section>
+<section class="bloco"><h2>Conclusões</h2><div class="conclusoes" id="conclusoes"></div></section>
+  </main>
+</div>
+</body>
+</html>
