@@ -439,7 +439,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   }
   function mecanografico(agente) {
     const s = String(agente==null?'':agente).trim();
-    // Só emails @sara.spms identificam o profissional.
+    // Apenas endereços de correio institucional identificam o profissional.
     if (!s || s.indexOf('@') < 0) return '(sem número)';
     const m = s.match(/^(?:u)?(\d+)/i);
     return m ? m[1] : '(sem número)';
