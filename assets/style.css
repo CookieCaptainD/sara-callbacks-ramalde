@@ -288,7 +288,7 @@ body.tema-escuro a { color: var(--teal); }
 }
 .tema-btn:hover { background: var(--rail-hover); color: #fff; }
 .tema-btn:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
-.tema-btn .tema-ico { width: 13px; height: 13px; flex: none; }
+.tema-btn .tema-ico, .pdf-btn .tema-ico { width: 13px; height: 13px; flex: none; }
 .tema-btn .tema-ico svg, .pdf-btn .tema-ico svg { width: 100%; height: 100%; display: block; }
 @media (max-width: 900px) {
   .tema-btn { margin-left: 0; }
