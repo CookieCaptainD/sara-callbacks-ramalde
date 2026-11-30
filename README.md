@@ -9,4 +9,4 @@ Gerado a partir de `/tmp/opencode/analysis/RESULTS.json` pelo script `GERAR.py`.
 - **Privacidade:** sem emails completos, números de utente ou Interaction IDs
 - **Stack:** HTML/CSS/JS puro, Plotly 2.35.2 local, sem dependências de rede
 
-Publicado em: https://cookiepartaind.github.io/sara-callbacks-ramalde/
+Publicado em: https://cookiecaptaind.github.io/sara-callbacks-ramalde/
