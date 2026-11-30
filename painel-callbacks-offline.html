@@ -563,7 +563,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     document.documentElement.setAttribute('data-tema', tema);
     try { localStorage.setItem('sara-offline-tema', tema); } catch (e) {}
     $$('[data-tema-rotulo]').forEach((n) => { n.textContent = tema === 'escuro' ? 'VOID' : 'LUMIN'; });
-    $$('[data-tema]').forEach((b) => {
+    $$('button[data-tema]').forEach((b) => {
       b.setAttribute('aria-pressed', tema === 'escuro' ? 'true' : 'false');
       b.setAttribute('aria-label', tema === 'escuro' ? 'Mudar para tema claro' : 'Mudar para tema escuro');
     });
@@ -855,7 +855,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   function init() {
     restaurarEmbutidos();
     aplicarTema(temaInicial());
-    $$('[data-tema]').forEach((b) => b.addEventListener('click', () => aplicarTema(
+    $$('button[data-tema]').forEach((b) => b.addEventListener('click', () => aplicarTema(
       document.documentElement.getAttribute('data-tema') === 'escuro' ? 'claro' : 'escuro')));
     const fich = $('#ficheiro');
     if (fich) fich.addEventListener('change', aoCarregar);
