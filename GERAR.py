@@ -167,7 +167,7 @@ def page(title, page_id, body):
         Exportar PDF
       </a>
     </div>
-    <div class="rodape">Fonte: export SARA<br>9 156 chamadas · jan–jul 2026<br>Sem dados pessoais</div>
+    <div class="rodape">Fonte: export SARA<br>9 156 chamadas · jan–jul 2026<br>Sem dados pessoais<br><a href="painel-callbacks-offline.html" style="color:var(--rail-text)">Painel para qualquer USF →</a></div>
   </aside>
   <main>
 {body}
