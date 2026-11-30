@@ -391,11 +391,12 @@ tbody tr:hover td { background: color-mix(in srgb, var(--ink) 3%, transparent); 
               <div id="erro" class="erro" role="alert" aria-live="polite"></div>
             </div>
             <div class="acoes" style="margin-top:20px">
+              <button type="button" class="btn primary" id="analisar">Analisar ficheiro</button>
               <button type="button" class="btn" data-descarregar-html>Descarregar HTML offline</button>
             </div>
           </div>
           <div class="barcode" aria-hidden="true"></div>
-          <p class="nota">O botão guarda esta página como um <strong>único ficheiro HTML</strong>. Pode descarregar antes ou depois de carregar dados. Depois do upload, o ficheiro descarregado reabre com os dados processados, sem precisar do Excel original.</p>
+          <p class="nota">Pode <strong>analisar o ficheiro</strong> aqui mesmo para ver os dados, ou <strong>descarregar esta página</strong> como um único HTML para usar offline depois. Se descarregar após a análise, o ficheiro guardado já inclui os dados processados.</p>
         </div>
       </section>
     </div>
@@ -679,9 +680,9 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   }
 
   /* ---------------- Carregamento ---------------- */
-  function aoCarregar(e) {
-    const f = e.target.files && e.target.files[0];
-    if (!f) return;
+  function submeter() {
+    const f = $('#ficheiro').files && $('#ficheiro').files[0];
+    if (!f) { $('#erro').textContent = 'Selecione um ficheiro Excel (.xlsx/.xls).'; return; }
     const nome = ($('#nome-usf').value || '').trim();
     $('#erro').textContent = '';
     if (!nome) { $('#erro').textContent = 'Indique o nome da USF.'; return; }
@@ -856,7 +857,9 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     $$('button[data-tema]').forEach((b) => b.addEventListener('click', () => aplicarTema(
       document.documentElement.getAttribute('data-tema') === 'escuro' ? 'claro' : 'escuro')));
     const fich = $('#ficheiro');
-    if (fich) fich.addEventListener('change', aoCarregar);
+    if (fich) fich.addEventListener('change', submeter);
+    const analisar = $('#analisar');
+    if (analisar) analisar.addEventListener('click', submeter);
     $$('[data-descarregar-html]').forEach((b) => b.addEventListener('click', descarregarHTML));
     const epdf = $('#exportar-pdf'); if (epdf) epdf.addEventListener('click', exportarPDF);
     const trocar = $('#trocar'); if (trocar) trocar.addEventListener('click', () => {
