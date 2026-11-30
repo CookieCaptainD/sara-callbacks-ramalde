@@ -5031,12 +5031,12 @@
    ],
    [
     "Facto",
-    "<strong>634 chamadas acima de 2 horas</strong> e 0 com momento de estado mas sem resultado.",
+    "<strong>634 chamadas acima de 2 horas</strong> e 316 resoluções em dia diferente.",
     "Extremos"
    ],
    [
     "Facto",
-    "13 estados \"unsuccessful\"; 0 Interaction IDs duplicados e 0 momentos de estado sem resultado.",
+    "13 estados \"unsuccessful\" e 0 Interaction IDs duplicados — integridade dos identificadores preservada.",
     "Integridade"
    ],
    [
@@ -5051,7 +5051,7 @@
    ],
    [
     "Lacuna",
-    "0 linhas brutas foram excluídas por data inválida e 529 cabeçalhos repetidos removidos.",
+    "Os 529 cabeçalhos repetidos do export paginado (529 folhas) foram removidos; os 9 156 registos restantes estão alinhados por nome de coluna.",
     "Cobertura"
    ]
   ]

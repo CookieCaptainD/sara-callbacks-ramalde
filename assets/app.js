@@ -4,10 +4,23 @@
   const D = window.SARA;
   if (!D) { document.addEventListener('DOMContentLoaded', init); return; }
 
-  const COR = {
-    paper:'#ecefed', panel:'#ffffff', ink:'#10202f', ink2:'#4a5a52', line:'#d5ddd8',
-    signal:'#a8331f', teal:'#146b5a', cats:['#0d6b5b','#3b7f6e','#6d9a83','#9bb8a3','#476b8f','#8a6f9c','#b4622d']
-  };
+  // Cores lidas das variáveis CSS para que os gráficos sigam o tema activo.
+  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  function cores() {
+    return {
+      paper: css('--paper') || '#F4F8FB',
+      panel: css('--panel') || '#FFFFFF',
+      ink: css('--ink') || '#11333A',
+      ink2: css('--ink-2') || '#526A78',
+      line: css('--line') || '#BFD3E3',
+      signal: css('--signal') || '#A85C00',
+      teal: css('--teal') || '#025688',
+      slate: css('--slate') || '#1475B4',
+      amber: css('--amber') || '#E8A33D',
+      cats: [css('--teal'),css('--slate'),'#6d9a83','#9bb8a3','#476b8f','#8a6f9c','#b4622d']
+    };
+  }
+  let COR = cores();
   const DIAS_PT = {Monday:'Segunda',Tuesday:'Terça',Wednesday:'Quarta',Thursday:'Quinta',Friday:'Sexta',Saturday:'Sábado',Sunday:'Domingo'};
   const MESES_PT = {'2026-01':'Jan','2026-02':'Fev','2026-03':'Mar','2026-04':'Abr','2026-05':'Mai','2026-06':'Jun','2026-07':'Jul'};
 
@@ -16,9 +29,11 @@
 
   function baseLayout(extra) {
     return Object.assign({
-      paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'#ffffff',
+      paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:COR.panel,
       font:{family:'Figtree, sans-serif', size:12, color:COR.ink2},
-      margin:{l:55,r:18,t:18,b:45}, hoverlabel:{bgcolor:'#10202f',font:{color:'#fff',size:12}},
+      margin:{l:55,r:18,t:18,b:45},
+      hoverlabel:{bgcolor:COR.ink, font:{color:COR.panel, size:12}},
+      legend:{font:{color:COR.ink2}},
       showlegend:false
     }, extra || {});
   }
@@ -41,7 +56,7 @@
       {v:fmt(k.registos), l:'Chamadas registadas', d:'de 02-01 a 03-07-2026', n:'126 dias com atividade'},
       {v:k.agentes, l:'Profissionais identificados', d:'pelo nº mecanográfico', n:'+ '+fmt(D.por_agente['(sem número)']?D.por_agente['(sem número)'].n_chamadas:0)+' sem agente'},
       {v:k.taxa_fechamento.toFixed(1)+'%', l:'Chamadas fechadas', d:fmt(est.Fechado)+' / '+fmt(k.registos), n:fmt(est.Aberto)+' abertas, '+fmt(est['ccsp.callbackStatus.unsuccessful']||0)+' sem sucesso'},
-      {v:k.mediana_resolucao.toFixed(1)+' min', l:'Resolução mediana', d:'Criação → Momento Estado', n:'P90 '+r.p90.toFixed(1)+' min · máx '+fmt(r.max)+' min'}
+      {v:k.mediana_resolucao.toFixed(1)+' min', l:'Resolução mediana', d:'Criação → Momento Estado', n:'P90 '+r.p90.toFixed(0)+' min · máx '+fmt(Math.round(r.max))+' min'}
     ];
     el('kpis').innerHTML = cards.map(c => `<div class="kpi"><div class="kpi-valor">${c.v}</div><div class="kpi-rotulo">${c.l}</div><div class="kpi-den">${c.d}</div><div class="kpi-nota">${c.n}</div></div>`).join('');
   }
@@ -66,8 +81,13 @@
   function paginaIndex() {
     const g = D.graficos;
     const serie = g.linha_chamadas_por_dia;
+    const hex2rgba = (hex, a) => {
+      const h = hex.replace('#','');
+      const n = parseInt(h.length === 3 ? h.split('').map(c=>c+c).join('') : h, 16);
+      return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`;
+    };
     plot('chart-serie', [{type:'scatter',mode:'lines',x:serie.map(d=>d.data),y:serie.map(d=>d.n),
-      line:{color:COR.teal,width:1.6},fill:'tozeroy',fillcolor:'rgba(20,107,90,0.08)',
+      line:{color:COR.teal,width:1.6},fill:'tozeroy',fillcolor:hex2rgba(COR.teal, 0.10),
       hovertemplate:'%{x}<br><b>%{y} chamadas</b><extra></extra>'}],
       {yaxis:{gridcolor:COR.line,zeroline:false,title:'Chamadas'},xaxis:{showgrid:false,nticks:18}});
     bar('chart-categorias', g.barra_por_categoria.map(d=>d.categoria), g.barra_por_categoria.map(d=>d.n), COR.cats,
@@ -92,7 +112,7 @@
     const horas = Object.keys(t.por_hora).map(Number).sort((a,b)=>a-b);
     const z = dias.map(d => horas.map(h => { const r = hm.find(x=>x.dia===d && x.hora===h); return r?r.n:0; }));
     plot('chart-heatmap', [{type:'heatmap',z:z,x:horas.map(h=>h+'h'),y:dias.map(d=>DIAS_PT[d]),
-      colorscale:[[0,'#eef2ef'],[0.5,'#6d9a83'],[1,'#0d6b5b']],
+      colorscale:[[0,COR.panel],[0.5,'#6d9a83'],[1,COR.teal]],
       hovertemplate:'%{y} %{x}<br><b>%{z} chamadas</b><extra></extra>',colorbar:{title:'n',thickness:10}}],
       {xaxis:{showgrid:false},yaxis:{showgrid:false,autorange:'reversed'},margin:{l:75,r:20,t:15,b:45}});
     const meses = Object.keys(t.por_mes).sort();
@@ -111,7 +131,7 @@
        marker:{color:COR.teal},hovertemplate:'%{x}<br>Fechadas: <b>%{y}</b><extra></extra>'},
       {type:'bar',x:barData.map(d=>d.mecanografico),y:barData.map(d=>d.abertas),name:'Abertas / outras',
        marker:{color:COR.signal},hovertemplate:'%{x}<br>Abertas: <b>%{y}</b><extra></extra>'}
-    ], {barmode:'stack',xaxis:{showgrid:false,tickangle:-30},yaxis:{gridcolor:COR.line},
+    ], {barmode:'stack',xaxis:{type:'category',showgrid:false,tickangle:-30},yaxis:{gridcolor:COR.line},
       legend:{orientation:'h',x:0,y:1.12},margin:{l:55,r:15,t:35,b:80}});
     const rows = barData.map(d => {
       const a = ag[d.mecanografico] || {};
@@ -154,7 +174,7 @@
     const dist = D.utentes.distribuicao_numero_de_callbacks_por_utente;
     const keys = Object.keys(dist).map(Number).sort((a,b)=>a-b).filter(n=>n<=10);
     bar('chart-recorrencia', keys.map(String), keys.map(k=>dist[k]), COR.teal,
-      {xaxis:{title:'Callbacks por utente',showgrid:false},yaxis:{gridcolor:COR.line,title:'Utentes'}});
+      {xaxis:{type:'category',title:'Callbacks por utente',showgrid:false},yaxis:{gridcolor:COR.line,title:'Utentes'}});
     const u = D.utentes;
     el('utentes-leitura').innerHTML = `
       <p><strong>${fmt(u.utentes_unicos)}</strong> utentes únicos.</p>
@@ -189,12 +209,51 @@
       <p class="nota">Denominador de todas as percentages neste site: ${fmt(D.meta.registos_validos)} registos válidos.</p>`;
   }
 
-  function init() {
+  const paginas = {index:paginaIndex,procura:paginaProcura,agentes:paginaAgentes,
+    tempos:paginaTempos,utentes:paginaUtentes,qualidade:paginaQualidade};
+
+  function aplicarTema(tema) {
+    document.documentElement.setAttribute('data-theme', tema);
+    COR = cores();
+    try { localStorage.setItem('sara-tema', tema); } catch (e) {}
+    const btn = el('tema-btn'), rot = el('tema-rotulo');
+    if (btn) {
+      btn.setAttribute('aria-pressed', tema === 'escuro' ? 'true' : 'false');
+      btn.setAttribute('aria-label', tema === 'escuro' ? 'Mudar para tema claro' : 'Mudar para tema escuro');
+    }
+    if (rot) rot.textContent = tema === 'escuro' ? 'Tema escuro' : 'Tema claro';
+  }
+
+  function temaInicial() {
+    // Parâmetro de URL permite partilhar um link com o tema escolhido.
+    const param = new URLSearchParams(location.search).get('tema');
+    if (param === 'claro' || param === 'escuro') return param;
+    try {
+      const salvo = localStorage.getItem('sara-tema');
+      if (salvo === 'claro' || salvo === 'escuro') return salvo;
+    } catch (e) {}
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+  }
+
+  function render() {
     if (!D || !window.Plotly) return;
     kpis(); conclusoes();
-    const p = document.body.dataset.page;
-    ({index:paginaIndex,procura:paginaProcura,agentes:paginaAgentes,
-      tempos:paginaTempos,utentes:paginaUtentes,qualidade:paginaQualidade}[p]||function(){})();
+    (paginas[document.body.dataset.page] || function(){})();
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+  function init() {
+    aplicarTema(temaInicial());
+    render();
+    const btn = el('tema-btn');
+    if (btn) btn.addEventListener('click', function () {
+      const actual = document.documentElement.getAttribute('data-theme');
+      aplicarTema(actual === 'escuro' ? 'claro' : 'escuro');
+      render(); // redesenha os gráficos com as cores do novo tema
+    });
+  }
+  // Com scripts defer, readyState já é "interactive": chamar init() aqui e
+  // também no DOMContentLoaded faria dois newPlot seguidos e deixava as barras
+  // com 1 px de largura. Escolher exactamente um caminho.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
+  else init();
 })();

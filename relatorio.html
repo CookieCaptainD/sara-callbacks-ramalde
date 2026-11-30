@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatório de callbacks SARA — USF Ramalde</title>
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/vendor/plotly-cartesian.min.js"></script>
+<script defer src="assets/dados.js"></script>
+<script defer src="assets/relatorio.js"></script>
+</head>
+<body class="relatorio" data-page="relatorio">
+<div style="max-width:1000px;margin:auto;padding:26px 32px 60px">
+  <button type="button" class="btn-imprimir" id="btn-imprimir">Guardar como PDF</button>
+  <div class="capa">
+    <h1>Callbacks da central SARA — USF Ramalde</h1>
+    <div class="sub">Relatório analítico de 9 156 registos de chamadas, entre 02-01 e 03-07-2026. Identificação dos profissionais pelo número mecanográfico (dígitos do email). Sem dados pessoais de utentes.</div>
+    <div class="meta">Fonte: export SARA · 529 folhas · gerado em 2026-11-30T22:07:01</div>
+  </div>
+
+  <div class="kpi-rel">
+    <div><div class="v">9 156</div><div class="l">Chamadas registadas</div></div>
+    <div><div class="v">8</div><div class="l">Profissionais identificados</div></div>
+    <div><div class="v">97.2%</div><div class="l">Chamadas fechadas</div></div>
+    <div><div class="v">32.7 min</div><div class="l">Resolução mediana</div></div>
+  </div>
+
+  <section>
+    <h2>1. Volume diário</h2>
+    <p>Série de 9 156 chamadas em 126 dias. Média de 72.7 chamadas por dia; máximo de 131.</p>
+    <div id="graf-rel-serie" class="chart"></div>
+  </section>
+
+  <section>
+    <h2>2. Composição das chamadas</h2>
+    <div id="graf-rel-cat" class="chart"></div>
+    <table><thead><tr><th>Categoria</th><th class="num">n</th><th class="num">%</th></tr></thead><tbody><tr><td>Outros Assuntos</td><td class="num">5 022</td><td class="num">54.8%</td></tr><tr><td>Consulta Programada</td><td class="num">1 847</td><td class="num">20.2%</td></tr><tr><td>Consulta Doença Aguda</td><td class="num">1 319</td><td class="num">14.4%</td></tr><tr><td>(vazio)</td><td class="num">603</td><td class="num">6.6%</td></tr><tr><td>Renovação de Receitas</td><td class="num">365</td><td class="num">4.0%</td></tr></tbody></table>
+    <h3>Estado</h3>
+    <table><thead><tr><th>Estado</th><th class="num">n</th><th class="num">%</th></tr></thead><tbody>
+      <tr><td>Fechado</td><td class="num">8 896</td><td class="num">97.2%</td></tr><tr><td>Aberto</td><td class="num">246</td><td class="num">2.7%</td></tr><tr><td>ccsp.callbackStatus.unsuccessful</td><td class="num">13</td><td class="num">0.1%</td></tr><tr><td>Apagado</td><td class="num">1</td><td class="num">0.0%</td></tr>
+    </tbody></table>
+  </section>
+
+  <section>
+    <h2>3. Padrão temporal</h2>
+    <div id="graf-rel-hora" class="chart"></div>
+    <h3>Chamadas por mês</h3>
+    <table><thead><tr><th>Mês</th><th class="num">Chamadas</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">1 394</td></tr><tr><td>2026-02</td><td class="num">1 438</td></tr><tr><td>2026-03</td><td class="num">1 775</td></tr><tr><td>2026-04</td><td class="num">1 517</td></tr><tr><td>2026-05</td><td class="num">1 326</td></tr><tr><td>2026-06</td><td class="num">1 477</td></tr><tr><td>2026-07</td><td class="num">229</td></tr></tbody></table>
+  </section>
+
+  <section>
+    <h2>4. Profissionais e carga</h2>
+    <div id="graf-rel-ag" class="chart"></div>
+    <table><thead><tr><th>Mecanográfico</th><th class="num">n</th><th class="num">Fechadas</th><th class="num">%</th><th class="num">Mediana min</th><th class="num">P90 min</th><th class="num">Máx min</th><th class="num">Dias ativos</th></tr></thead><tbody><tr><td><b>33095</b></td><td class="num">5 512</td><td class="num">5 468</td><td class="num">99.2%</td><td class="num">28.6</td><td class="num">60.2</td><td class="num">3 891</td><td class="num">101</td></tr><tr><td><b>33196</b></td><td class="num">937</td><td class="num">805</td><td class="num">85.9%</td><td class="num">44.4</td><td class="num">203.8</td><td class="num">3 650</td><td class="num">75</td></tr><tr><td><b>33697</b></td><td class="num">764</td><td class="num">764</td><td class="num">100.0%</td><td class="num">35.3</td><td class="num">83.4</td><td class="num">759</td><td class="num">62</td></tr><tr><td><b>33084</b></td><td class="num">509</td><td class="num">500</td><td class="num">98.2%</td><td class="num">43.0</td><td class="num">175.0</td><td class="num">1 395</td><td class="num">67</td></tr><tr><td><b>33273</b></td><td class="num">417</td><td class="num">365</td><td class="num">87.5%</td><td class="num">42.9</td><td class="num">95.6</td><td class="num">175</td><td class="num">37</td></tr><tr><td><b>33121</b></td><td class="num">390</td><td class="num">386</td><td class="num">99.0%</td><td class="num">35.4</td><td class="num">135.8</td><td class="num">4 349</td><td class="num">33</td></tr><tr><td><b>33092</b></td><td class="num">326</td><td class="num">308</td><td class="num">94.5%</td><td class="num">33.8</td><td class="num">71.2</td><td class="num">774</td><td class="num">53</td></tr><tr><td><b>(sem número)</b></td><td class="num">300</td><td class="num">299</td><td class="num">99.7%</td><td class="num">989.0</td><td class="num">3712.5</td><td class="num">5 540</td><td class="num">26</td></tr><tr><td><b>55105140</b></td><td class="num">1</td><td class="num">1</td><td class="num">100.0%</td><td class="num">7.1</td><td class="num">7.1</td><td class="num">7</td><td class="num">1</td></tr></tbody></table>
+  </section>
+
+  <section>
+    <h2>5. Tempos de resolução</h2>
+    <p>Mediana 32.7 min; média 92.5 min; P90 90.5 min; P95 203.8 min; máximo 5 540 min. Chamadas acima de 1 hora: 1 870; acima de 2 horas: 634.</p>
+    <div id="graf-rel-dur" class="chart"></div>
+  </section>
+
+  <section>
+    <h2>6. Utentes e recorrência</h2>
+    <p>3 953 utentes únicos; 49.4% com mais de uma chamada. 176 registos com Nº Callback diferente de Nº Utente. Valores agregados, sem identificação individual.</p>
+    <table><thead><tr><th>Callbacks por utente</th><th class="num">Utentes</th></tr></thead><tbody><tr><td class="num">1</td><td class="num">2 002</td></tr><tr><td class="num">2</td><td class="num">857</td></tr><tr><td class="num">3</td><td class="num">416</td></tr><tr><td class="num">4</td><td class="num">242</td></tr><tr><td class="num">5</td><td class="num">149</td></tr><tr><td class="num">6</td><td class="num">94</td></tr><tr><td class="num">7</td><td class="num">52</td></tr><tr><td class="num">8</td><td class="num">39</td></tr><tr><td class="num">9</td><td class="num">27</td></tr><tr><td class="num">10</td><td class="num">14</td></tr><tr><td class="num">11</td><td class="num">19</td></tr><tr><td class="num">12</td><td class="num">8</td></tr><tr><td class="num">13</td><td class="num">10</td></tr><tr><td class="num">14</td><td class="num">6</td></tr><tr><td class="num">15</td><td class="num">3</td></tr><tr><td class="num">16</td><td class="num">3</td></tr><tr><td class="num">17</td><td class="num">4</td></tr><tr><td class="num">19</td><td class="num">3</td></tr><tr><td class="num">20</td><td class="num">1</td></tr><tr><td class="num">21</td><td class="num">1</td></tr><tr><td class="num">22</td><td class="num">1</td></tr><tr><td class="num">27</td><td class="num">1</td></tr><tr><td class="num">29</td><td class="num">1</td></tr></tbody></table>
+  </section>
+
+  <section>
+    <h2>7. Qualidade dos dados</h2>
+    <table><thead><tr><th>Campo</th><th class="num">Nulos</th><th class="num">%</th></tr></thead><tbody><tr><td>Categoria</td><td class="num">603</td><td class="num">6.6%</td></tr><tr><td>Classificação</td><td class="num">559</td><td class="num">6.1%</td></tr><tr><td>Agente</td><td class="num">300</td><td class="num">3.3%</td></tr><tr><td>Criação</td><td class="num">0</td><td class="num">0.0%</td></tr><tr><td>Nº Utente</td><td class="num">0</td><td class="num">0.0%</td></tr><tr><td>Nº Unidade</td><td class="num">0</td><td class="num">0.0%</td></tr><tr><td>Nº Callback</td><td class="num">0</td><td class="num">0.0%</td></tr><tr><td>Grupo</td><td class="num">0</td><td class="num">0.0%</td></tr><tr><td>Queue</td><td class="num">0</td><td class="num">0.0%</td></tr><tr><td>Origem</td><td class="num">0</td><td class="num">0.0%</td></tr><tr><td>Estado</td><td class="num">0</td><td class="num">0.0%</td></tr><tr><td>Resultado</td><td class="num">0</td><td class="num">0.0%</td></tr><tr><td>Interaction ID</td><td class="num">0</td><td class="num">0.0%</td></tr><tr><td>Momento Result</td><td class="num">0</td><td class="num">0.0%</td></tr><tr><td>Momento Estado</td><td class="num">0</td><td class="num">0.0%</td></tr></tbody></table>
+    <p>Resoluções em dia diferente: 316. Interaction IDs duplicados: 0. Estados "unsuccessful": 13.</p>
+  </section>
+
+  <section>
+    <h2>8. Conclusões consolidadas</h2>
+    <p>Todas as conclusões do site, com a classificação Facto / Inferência / Hipótese / Lacuna.</p>
+    <h3>Resumo executivo</h3><p class="conclusao"><b>[Facto]</b> <strong>9 156 chamadas</strong> entre 02-01 e 03-07-2026 (126 dias), média de 72.7 por dia. <span style="color:#526A78">(Volume total)</span></p><p class="conclusao"><b>[Facto]</b> <strong>97.2% fechadas</strong> (8 896), 246 abertas e 13 sem sucesso. <span style="color:#526A78">(Estado)</span></p><p class="conclusao"><b>[Facto]</b> Mediana de resolução de <strong>32.7 min</strong>; média 92.5 min, P90 90.5 min, máximo 5540 min. <span style="color:#526A78">(Tempo)</span></p><p class="conclusao"><b>[Inferência]</b> A média é quase 3× a mediana: <strong>a cauda longa domina o tempo médio</strong>. Usar mediana e P90 como indicadores operacionais. <span style="color:#526A78">(Distribuição)</span></p><p class="conclusao"><b>[Facto]</b> O agente <strong>33095</strong> trata 5 512 chamadas (60.2%), mediana 28.6 min. <span style="color:#526A78">(Carga)</span></p><p class="conclusao"><b>[Lacuna]</b> Sem hora de chegada do utente, sem satisfação e sem duração da conversa telefónica — apenas o intervalo Criação → Momento Estado. <span style="color:#526A78">(Lacuna)</span></p><h3>Procura e padrão temporal</h3><p class="conclusao"><b>[Facto]</b> Pico às <strong>10h</strong> com 1 087 chamadas; 09h–12h somam 4 079. <span style="color:#526A78">(Hora)</span></p><p class="conclusao"><b>[Facto]</b> Dia mais movimentado: <strong>2026-01-05</strong>, com 131 chamadas; mínimo de 1. <span style="color:#526A78">(Dias)</span></p><p class="conclusao"><b>[Facto]</b> Segunda-feira lidera com <strong>2 361</strong> chamadas, seguida por terça (1 930); fins de semana sem registos. <span style="color:#526A78">(Dia da semana)</span></p><p class="conclusao"><b>[Facto]</b> Março foi o mês de maior volume (1 775), Maio o menor (1 326); Julho está parcial (até 03-07). <span style="color:#526A78">(Meses)</span></p><p class="conclusao"><b>[Inferência]</b> A concentração 09h–12h sugere reforço nessa janela; a relação com tempos de espera não é observável nestes dados. <span style="color:#526A78">(Janela)</span></p><p class="conclusao"><b>[Lacuna]</b> "Origem" é IVR em 9 155 de 9 156 registos — o export não distingue chamadas recebidas de callbacks emitidos. <span style="color:#526A78">(Lacuna)</span></p><h3>Profissionais e carga</h3><p class="conclusao"><b>[Facto]</b> <strong>60.2%</strong> das chamadas são do agente 33095; os sete seguintes tratam entre 326 e 937 cada. <span style="color:#526A78">(Concentração)</span></p><p class="conclusao"><b>[Facto]</b> O agente <strong>33697</strong> tem 100% de fechamento em 764 chamadas; 33196 tem 85,9% e 33273 tem 87,5%. <span style="color:#526A78">(Fechamento)</span></p><p class="conclusao"><b>[Facto]</b> <strong>300 chamadas (3.3%)</strong> não têm agente; mediana de resolução de 989 min — valor atípico que exige revisão. <span style="color:#526A78">(Sem agente)</span></p><p class="conclusao"><b>[Inferência]</b> A carga é muito assimétrica. Antes de concluir sobre desempenho, confirmar escala e funções de cada profissional. <span style="color:#526A78">(Interpretação)</span></p><p class="conclusao"><b>[Lacuna]</b> Sem escala nominal ou categoria profissional, não é imputável se as diferenças derivam de função, turno ou disponibilidade. <span style="color:#526A78">(Lacuna)</span></p><h3>Tempos de resolução</h3><p class="conclusao"><b>[Facto]</b> <strong>Mediana 32.7 min</strong>, P90 90.5 min, P95 203.8 min e máximo 5540 min (n=9 156). <span style="color:#526A78">(Global)</span></p><p class="conclusao"><b>[Facto]</b> <strong>1 870 chamadas (20.4%) ultrapassam 1 hora</strong> e 634 ultrapassam 2 horas. <span style="color:#526A78">(Cauda)</span></p><p class="conclusao"><b>[Facto]</b> <strong>316 resoluções (3.5%)</strong> ocorrem em dia diferente da criação. <span style="color:#526A78">(Virgula)</span></p><p class="conclusao"><b>[Facto]</b> "Consulta Doença Aguda" tem P95 de 294 min contra 163 min em "Renovação de Receitas". <span style="color:#526A78">(Categoria)</span></p><p class="conclusao"><b>[Hipótese]</b> Registos com mais de 120 min podem ser callbacks não atendidos pelo sistema e comunicados directamente ao utente; não há campo que o confirme. <span style="color:#526A78">(Hipótese)</span></p><p class="conclusao"><b>[Lacuna]</b> Não há duração da chamada telefónica, apenas o intervalo até mudança de estado — "resolução" não é tempo de conversa. <span style="color:#526A78">(Lacuna)</span></p><h3>Utentes e recorrência</h3><p class="conclusao"><b>[Facto]</b> <strong>3 953 utentes únicos</strong> em 9 156 registos. <span style="color:#526A78">(Universo)</span></p><p class="conclusao"><b>[Facto]</b> <strong>49.4% ligaram mais de uma vez</strong> (1 951 utentes), concentrando 7 154 chamadas. <span style="color:#526A78">(Recorrência)</span></p><p class="conclusao"><b>[Facto]</b> 2 002 utentes ligaram uma só vez; o máximo foi 29 callbacks de um mesmo utente. <span style="color:#526A78">(Distribuição)</span></p><p class="conclusao"><b>[Facto]</b> <strong>176 registos</strong> têm Nº Callback diferente de Nº Utente. <span style="color:#526A78">(Inconsistência)</span></p><p class="conclusao"><b>[Inferência]</b> A recorrência elevada é compatível com uso do callback como canal habitual; não mede satisfação nem resolução ao primeiro contacto. <span style="color:#526A78">(Interpretação)</span></p><p class="conclusao"><b>[Lacuna]</b> Não há indicador de "resolvido ao primeiro contacto". Recorrência pode significar sucesso ou falha conforme o desfecho. <span style="color:#526A78">(Lacuna)</span></p><h3>Qualidade e anomalias</h3><p class="conclusao"><b>[Facto]</b> <strong>300 registos sem agente</strong>, 559 sem classificação e 603 sem categoria. <span style="color:#526A78">(Nulos)</span></p><p class="conclusao"><b>[Facto]</b> <strong>634 chamadas acima de 2 horas</strong> e 316 resoluções em dia diferente. <span style="color:#526A78">(Extremos)</span></p><p class="conclusao"><b>[Facto]</b> 13 estados "unsuccessful" e 0 Interaction IDs duplicados — integridade dos identificadores preservada. <span style="color:#526A78">(Integridade)</span></p><p class="conclusao"><b>[Facto]</b> 603 registos com resultado mas sem categoria — a classificação está incompleta. <span style="color:#526A78">(Classificação)</span></p><p class="conclusao"><b>[Inferência]</b> A ausência de agente em 300 registos com tempos extremos aponta para falha de fluxo no sistema, não para comportamento do profissional. <span style="color:#526A78">(Interpretação)</span></p><p class="conclusao"><b>[Lacuna]</b> Os 529 cabeçalhos repetidos do export paginado (529 folhas) foram removidos; os 9 156 registos restantes estão alinhados por nome de coluna. <span style="color:#526A78">(Cobertura)</span></p>
+  </section>
+
+  <div class="nota-rodape">Documento gerado automaticamente a partir do export SARA. Denominador: 9 156 registos válidos. Nenhum número de utente, email completo ou Interaction ID é apresentado.</div>
+</div>
+</body>
+</html>
