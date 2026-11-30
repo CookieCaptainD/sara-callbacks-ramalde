@@ -30,7 +30,7 @@
   function baseLayout(extra) {
     return Object.assign({
       paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:COR.panel,
-      font:{family:'Figtree, sans-serif', size:12, color:COR.ink2},
+      font:{family:'"Avenir Next", "Segoe UI", Arial, sans-serif', size:12, color:COR.ink2},
       margin:{l:55,r:18,t:18,b:45},
       hoverlabel:{bgcolor:COR.ink, font:{color:COR.panel, size:12}},
       legend:{font:{color:COR.ink2}},
@@ -221,7 +221,7 @@
       btn.setAttribute('aria-pressed', tema === 'escuro' ? 'true' : 'false');
       btn.setAttribute('aria-label', tema === 'escuro' ? 'Mudar para tema claro' : 'Mudar para tema escuro');
     }
-    if (rot) rot.textContent = tema === 'escuro' ? 'Tema escuro' : 'Tema claro';
+    if (rot) rot.textContent = tema === 'escuro' ? 'Escuro' : 'Claro';
   }
 
   function temaInicial() {

@@ -62,7 +62,7 @@ def build_conclusoes(d):
     return [
         ('index', [
             ('Facto', f'<strong>{fmt(total)} chamadas</strong> entre 02-01 e 03-07-2026 (126 dias), média de {t["media_por_dia"]:.1f} por dia.', 'Volume total'),
-            ('Facto', f'<strong>{pct(fech,total)} fechadas</strong> ({fmt(fech)}), {fmt(est.get("Aberto",0))} abertas e {fmt(est.get("ccsp.callbackStatus.unsuccessful",0))} sem sucesso.', 'Estado'),
+            ('Facto', f'<strong>{pct(fech,total)} fechadas</strong> ({fmt(fech)}), {fmt(est.get("Aberto",0))} abertas, {fmt(est.get("ccsp.callbackStatus.unsuccessful",0))} sem sucesso e {fmt(est.get("Apagado",0))} apagado.', 'Estado'),
             ('Facto', f'Mediana de resolução de <strong>{resall["mediana"]:.1f} min</strong>; média {resall["media"]:.1f} min, P90 {resall["p90"]:.1f} min, máximo {resall["max"]:.0f} min.', 'Tempo'),
             ('Inferência', 'A média é quase 3× a mediana: <strong>a cauda longa domina o tempo médio</strong>. Usar mediana e P90 como indicadores operacionais.', 'Distribuição'),
             ('Facto', f'O agente <strong>33095</strong> trata {fmt(a95.get("n_chamadas",0))} chamadas ({pct(a95.get("n_chamadas",0),total)}), mediana {a95.get("tempo_resolucao_min",{}).get("mediana",0):.1f} min.', 'Carga'),
@@ -71,13 +71,13 @@ def build_conclusoes(d):
         ('procura', [
             ('Facto', f'Pico às <strong>{top_hora[0]}h</strong> com {fmt(top_hora[1])} chamadas; 09h–12h somam {fmt(sum(v for k,v in t["por_hora"].items() if str(k) in ("9","10","11","12")))}.', 'Hora'),
             ('Facto', f'Dia mais movimentado: <strong>{top_dia[0]}</strong>, com {fmt(top_dia[1])} chamadas; mínimo de {t["min_por_dia"]}.', 'Dias'),
-            ('Facto', 'Segunda-feira lidera com <strong>2 361</strong> chamadas, seguida por terça (1 930); fins de semana sem registos.', 'Dia da semana'),
+            ('Facto', 'Segunda-feira lidera com <strong>2 361</strong> chamadas, seguida por terça (1 930); fins de semana e 5 dias úteis sem registos no período.', 'Dia da semana'),
             ('Facto', 'Março foi o mês de maior volume (1 775), Maio o menor (1 326); Julho está parcial (até 03-07).', 'Meses'),
             ('Inferência', 'A concentração 09h–12h sugere reforço nessa janela; a relação com tempos de espera não é observável nestes dados.', 'Janela'),
             ('Lacuna', '"Origem" é IVR em 9 155 de 9 156 registos — o export não distingue chamadas recebidas de callbacks emitidos.', 'Lacuna'),
         ]),
         ('agentes', [
-            ('Facto', f'<strong>{pct(a95.get("n_chamadas",0),total)}</strong> das chamadas são do agente 33095; os sete seguintes tratam entre 326 e 937 cada.', 'Concentração'),
+            ('Facto', f'<strong>{pct(a95.get("n_chamadas",0),total)}</strong> das chamadas são do agente 33095; dos restantes sete identificados, seis tratam entre 326 e 937 cada e um regista 1 chamada.', 'Concentração'),
             ('Facto', 'O agente <strong>33697</strong> tem 100% de fechamento em 764 chamadas; 33196 tem 85,9% e 33273 tem 87,5%.', 'Fechamento'),
             ('Facto', f'<strong>{fmt(sem.get("n_chamadas",0))} chamadas ({pct(sem.get("n_chamadas",0),total)})</strong> não têm agente; mediana de resolução de {sem.get("tempo_resolucao_min",{}).get("mediana",0):.0f} min — valor atípico que exige revisão.', 'Sem agente'),
             ('Inferência', 'A carga é muito assimétrica. Antes de concluir sobre desempenho, confirmar escala e funções de cada profissional.', 'Interpretação'),
@@ -160,7 +160,7 @@ def page(title, page_id, body):
     <div class="sidebar-acoes">
       <button type="button" class="tema-btn" id="tema-btn" aria-label="Alternar tema claro e escuro" aria-pressed="false">
         <span class="tema-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></span>
-        <span id="tema-rotulo">Tema claro</span>
+        <span id="tema-rotulo">Claro</span>
       </button>
       <a class="pdf-btn" href="relatorio.html" aria-label="Abrir relatório para exportar em PDF">
         <span class="tema-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M12 15l-4-4M12 15l4-4"/><path d="M5 17v3h14v-3"/></svg></span>
