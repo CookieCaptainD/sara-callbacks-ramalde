@@ -666,8 +666,11 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   }
 
   function barra(id, x, y, cor, extra) {
-    plot(id, [{ type: 'bar', x: x, y: y, marker: { color: cor, line: { color: cor, width: 0 } }, hovertemplate: '%{x}<br><b>%{y}</b><extra></extra>' }],
-      Object.assign({ xaxis: { type: 'category', gridcolor: 'rgba(0,0,0,0)' }, bargap: 0.28 }, extra || {}));
+    const ex = Object.assign({}, extra || {});
+    const hovertemplate = ex.hovertemplate || '%{x}<br><b>%{y}</b><extra></extra>';
+    delete ex.hovertemplate;
+    plot(id, [{ type: 'bar', x: x, y: y, marker: { color: cor, line: { color: cor, width: 0 } }, text: y.map((v) => fmt(v)), textposition: 'outside', textfont: { size: 11, color: C.ink2 }, cliponaxis: false, hovertemplate: hovertemplate }],
+      Object.assign({ xaxis: { type: 'category', gridcolor: 'rgba(0,0,0,0)' }, bargap: 0.28 }, ex));
   }
 
   function tabela(id, rows) { const n = document.getElementById(id); if (n) n.innerHTML = rows; }
@@ -693,16 +696,16 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       { margin: { l: 52, r: 18, t: 18, b: 40 }, yaxis: { gridcolor: C.grid, title: { text: 'N', font: { size: 10, color: C.mute } } }, xaxis: { gridcolor: 'rgba(0,0,0,0)', nticks: 12 } });
 
     const horas = Object.keys(d.porHora).map(Number).sort((a, b) => a - b);
-    barra('ch-hora', horas.map((h) => String(h).padStart(2, '0')), horas.map((h) => d.porHora[h]), C.bar, { margin: { l: 46, r: 12, t: 14, b: 42 } });
+    barra('ch-hora', horas.map((h) => String(h).padStart(2, '0')), horas.map((h) => d.porHora[h]), C.bar, { margin: { l: 46, r: 12, t: 36, b: 42 }, hovertemplate: '<b>%{y}</b> chamadas<extra></extra>' });
     const dias = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
-    barra('ch-semana', dias.filter((x) => d.porSemana[x]), dias.filter((x) => d.porSemana[x]).map((x) => d.porSemana[x]), C.bar2, { margin: { l: 46, r: 12, t: 14, b: 60 } });
+    barra('ch-semana', dias.filter((x) => d.porSemana[x]), dias.filter((x) => d.porSemana[x]).map((x) => d.porSemana[x]), C.bar2, { margin: { l: 46, r: 12, t: 36, b: 60 }, hovertemplate: '<b>%{y}</b> chamadas<extra></extra>' });
     const meses = Object.keys(d.porMes).sort();
-    barra('ch-mes', meses, meses.map((m) => d.porMes[m]), C.bar, { margin: { l: 46, r: 12, t: 14, b: 42 } });
+    barra('ch-mes', meses, meses.map((m) => d.porMes[m]), C.bar, { margin: { l: 46, r: 12, t: 36, b: 42 } });
 
     const cats = Object.entries(d.porCat).sort((a, b) => b[1] - a[1]);
-    barra('ch-cat', cats.map((c) => c[0]), cats.map((c) => c[1]), C.bar, { margin: { l: 52, r: 12, t: 14, b: 96 } });
+    barra('ch-cat', cats.map((c) => c[0]), cats.map((c) => c[1]), C.bar, { margin: { l: 52, r: 12, t: 36, b: 96 } });
     const est = Object.entries(d.porEst).sort((a, b) => b[1] - a[1]);
-    barra('ch-est', est.map((e) => e[0]), est.map((e) => e[1]), C.bar2, { margin: { l: 52, r: 12, t: 14, b: 72 } });
+    barra('ch-est', est.map((e) => e[0]), est.map((e) => e[1]), C.bar2, { margin: { l: 52, r: 12, t: 36, b: 72 } });
     const res = Object.entries(d.porRes).sort((a, b) => b[1] - a[1]);
     tabela('tb-resultado', res.map(([k, v]) => tr(k, fmt(v) + ' (' + pct(v, d.total) + ')')).join(''));
 
@@ -715,7 +718,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
     const qBins = ['≤ mediana', 'mediana–P90', 'P90–P95', '> P95'];
     const qVals = [Math.floor(d.min.n * 0.5), Math.floor(d.min.n * 0.4), Math.floor(d.min.n * 0.05), d.min.n - Math.floor(d.min.n * 0.5) - Math.floor(d.min.n * 0.4) - Math.floor(d.min.n * 0.05)];
-    barra('ch-dur', qBins, qVals, C.bar2, { margin: { l: 52, r: 12, t: 14, b: 58 } });
+    barra('ch-dur', qBins, qVals, C.bar2, { margin: { l: 52, r: 12, t: 36, b: 58 } });
 
     tabela('tb-qualidade',
       tr('Dias com registo', fmt(d.diasDistintos)) +
