@@ -708,9 +708,9 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
     const ag = Object.entries(d.porAgente).sort((a, b) => b[1].n - a[1].n);
     plot('ch-ag', [
-      { type: 'bar', x: ag.map((a) => a[0]), y: ag.map((a) => a[1].n), name: 'Chamadas', marker: { color: C.bar }, hovertemplate: 'Mecanográfico %{x}<br>Chamadas: <b>%{y}</b><extra></extra>' },
-      { type: 'bar', x: ag.map((a) => a[0]), y: ag.map((a) => a[1].fechadas), name: 'Fechadas', marker: { color: C.bar3 }, hovertemplate: 'Mecanográfico %{x}<br>Fechadas: <b>%{y}</b><extra></extra>' }
-    ], { barmode: 'group', xaxis: { type: 'category', gridcolor: 'rgba(0,0,0,0)', tickangle: -30 }, showlegend: true, legend: { orientation: 'h', x: 0, y: 1.12 }, margin: { l: 52, r: 12, t: 38, b: 88 }, bargap: 0.22 });
+      { type: 'bar', x: ag.map((a) => a[0]), y: ag.map((a) => a[1].n), name: 'Chamadas', marker: { color: C.bar }, text: ag.map((a) => fmt(a[1].n)), textposition: 'outside', textfont: { size: 11, color: C.ink2 }, cliponaxis: false, hovertemplate: 'Chamadas: <b>%{y}</b><extra></extra>' },
+      { type: 'bar', x: ag.map((a) => a[0]), y: ag.map((a) => a[1].fechadas), name: 'Fechadas', marker: { color: C.bar3 }, text: ag.map((a) => fmt(a[1].fechadas)), textposition: 'outside', textfont: { size: 11, color: C.ink2 }, cliponaxis: false, hovertemplate: 'Fechadas: <b>%{y}</b><extra></extra>' }
+    ], { barmode: 'group', xaxis: { type: 'category', gridcolor: 'rgba(0,0,0,0)', tickangle: -30 }, showlegend: true, legend: { orientation: 'h', x: 0, y: 1.15 }, margin: { l: 52, r: 12, t: 52, b: 88 }, bargap: 0.22, bargroupgap: 0.08 });
     tabela('tb-agentes', ag.map(([k, a]) => '<tr><td><b>' + esc(k) + '</b></td><td class="num">' + fmt(a.n) + '</td><td class="num">' + fmt(a.fechadas) + '</td><td class="num">' + pct(a.fechadas, a.n) + '</td><td class="num">' + (a.mediana != null ? a.mediana.toFixed(1) : '—') + '</td><td class="num">' + (a.p90 != null ? a.p90.toFixed(1) : '—') + '</td></tr>').join(''));
 
     const qBins = ['≤ mediana', 'mediana–P90', 'P90–P95', '> P95'];
