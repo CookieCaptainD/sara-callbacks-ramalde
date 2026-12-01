@@ -280,6 +280,7 @@ tbody tr:hover td { background: color-mix(in srgb, var(--primary) 5%, transparen
   .panel h3 { font-size: 11px; margin-bottom: 8px; padding-bottom: 8px; }
   .chart { height: 190px !important; break-inside: avoid; }
   .chart.tall { height: 220px !important; }
+  .chart .textpoint, .chart .bartext { display: none !important; }
   .grid2 { gap: 10px; }
   .stack { gap: 10px; }
   .tabela-wrap { max-height: none !important; overflow: visible; }
@@ -772,7 +773,16 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   let temaAntesDeImprimir = null;
   function redimensionarGraficos() {
     if (!window.Plotly) return;
-    $$('.chart').forEach((n) => { try { Plotly.Plots.resize(n); } catch (e) {} });
+    const imprimindo = window.matchMedia('print').matches;
+    $$('.chart').forEach((n) => {
+      try {
+        const h = Math.round(n.getBoundingClientRect().height);
+        const base = imprimindo ? { height: h, autosize: true, 'font.size': 10, 'xaxis.tickfont.size': 9, 'yaxis.tickfont.size': 9, 'legend.font.size': 9 } : { autosize: true };
+        if (imprimindo && h > 0) Plotly.relayout(n, base);
+        else Plotly.relayout(n, base);
+        Plotly.Plots.resize(n);
+      } catch (e) {}
+    });
   }
   function prepararImpressao() {
     if (!temaAntesDeImprimir) temaAntesDeImprimir = document.documentElement.getAttribute('data-tema') || 'claro';
