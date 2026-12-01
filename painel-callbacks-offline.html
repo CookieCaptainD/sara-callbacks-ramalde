@@ -912,7 +912,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   .no-print button { background:#1b6b93; color:#fff; border:0; padding:10px 14px; border-radius:8px; font:600 13px "Avenir Next","Segoe UI",Arial,sans-serif; cursor:pointer; }
   @media print { .no-print { display:none !important; } }
 </style></head><body>
-<div class="no-print"><button onclick="window.print()">Guardar PDF</button></div>
+<div class="no-print"><button onclick="window.print();window.close();">Guardar PDF</button></div>
 <div class="topo"><div><div class="marca">SARA</div><h1>${esc(d.nome)}</h1><div class="sub">${esc(d.ficheiro || '')}</div></div><div style="text-align:right;font-size:10px;color:#4d6477">Relatório de callbacks<br>${esc(periodo)}</div></div>
 <div class="meta"><span>Unidade <b>${esc(d.nome)}</b></span><span>Ficheiro <b>${esc(d.ficheiro || '')}</b></span><span>Período <b>${esc(periodo)}</b></span></div>
 <div class="kpis">${kpiHtml}</div>
@@ -922,7 +922,18 @@ ${sec('03 / Profissionais', 'Volume por mecanográfico', 'Identificação pelo n
 ${sec('04 / Tempos', 'Resolução e carga horária', 'Indicadores de duração calculados a partir dos registos com datas válidas.', panel('Distribuição por percentis', imgTag('ch-dur')) + panel('Indicadores', '<table><thead><tr><th>Indicador</th><th class="num">Valor</th></tr></thead><tbody>' + tabelaHtml('tb-qualidade') + '</tbody></table>') + panel('Chamadas por hora', '<table><thead><tr><th>Hora</th><th class="num">N</th></tr></thead><tbody>' + tabelaHtml('tb-horas') + '</tbody></table>'))}
 ${sec('05 / Registos', 'Dias e categorias', 'Tabelas de apoio para leitura rápida.', '<div class="grid2">' + panel('Dias com mais chamadas', '<table><thead><tr><th>Data</th><th class="num">N</th></tr></thead><tbody>' + tabelaHtml('tb-dias') + '</tbody></table>') + panel('Categorias', '<table><thead><tr><th>Categoria</th><th class="num">N</th></tr></thead><tbody>' + tabelaHtml('tb-cat') + '</tbody></table>') + '</div>')}
 <div class="foot">SARA · ${esc(d.nome)} · ${esc(d.ficheiro || '')} · ${esc(periodo)} · Gerado localmente no navegador</div>
-<script>window.onload=function(){setTimeout(function(){window.print()},500)};window.onafterprint=function(){window.close()};<\/script>
+<script>
+(function(){
+  function fechar(){ try { window.close(); } catch(e) {} }
+  window.onafterprint = fechar;
+  if (window.matchMedia) {
+    var mq = window.matchMedia('print');
+    if (mq.addEventListener) mq.addEventListener('change', function(e){ if (!e.matches) fechar(); });
+    else if (mq.addListener) mq.addListener(function(e){ if (!e.matches) fechar(); });
+  }
+  window.onload = function(){ setTimeout(function(){ window.print(); fechar(); }, 500); };
+})();
+<\/script>
 </body></html>`;
     const blob = new Blob([report], { type: 'text/html;charset=utf-8' });
     const url = URL.createObjectURL(blob);
