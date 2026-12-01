@@ -343,7 +343,7 @@ tbody tr:hover td { background: color-mix(in srgb, var(--primary) 5%, transparen
               <div id="erro" class="erro" role="alert" aria-live="polite"></div>
             </div>
             <div class="acoes" style="margin-top:20px">
-              <button type="button" class="btn primary" id="analisar">Analisar ficheiro</button>
+              <button type="button" class="btn primary" id="analisar" aria-busy="false">Analisar ficheiro</button>
               <button type="button" class="btn" data-descarregar-html>Descarregar HTML offline</button>
             </div>
           </div>
@@ -352,7 +352,7 @@ tbody tr:hover td { background: color-mix(in srgb, var(--primary) 5%, transparen
       </section>
     </div>
 
-    <div id="painel" hidden>
+    <div id="painel" hidden tabindex="-1">
       <section class="data-head" aria-label="Cabeçalho dos dados">
         <div>
           <h1 class="data-title" id="titulo-usf">—</h1>
@@ -630,21 +630,37 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     const nome = ($('#nome-usf').value || '').trim();
     $('#erro').textContent = '';
     if (!nome) { $('#erro').textContent = 'Indique o nome da USF.'; return; }
+    const btn = $('#analisar');
+    const txtAntes = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = 'A analisar…'; }
+    const restaurarBtn = () => { if (btn) { btn.disabled = false; btn.setAttribute('aria-busy', 'false'); btn.textContent = txtAntes; } };
     const leitor = new FileReader();
     leitor.onload = (ev) => {
       try {
         const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
-        DADOS = processar(wb);
+        const novo = processar(wb);
+        if (!novo || !novo.total) {
+          $('#erro').textContent = 'Não encontrei registos válidos nem colunas SARA esperadas no ficheiro.';
+          $('#entrada').hidden = false; $('#painel').hidden = true; document.body.classList.remove('tem-dados');
+          return;
+        }
+        DADOS = novo;
         DADOS.nome = nome; DADOS.ficheiro = f.name;
         $('#entrada').hidden = true;
         $('#painel').hidden = false;
         document.body.classList.add('tem-dados');
         renderPainel();
         window.scrollTo({ top: 0, behavior: 'auto' });
+        const painel = $('#painel');
+        if (painel) { painel.setAttribute('tabindex', '-1'); try { painel.focus({ preventScroll: true }); } catch (e) { painel.focus(); } }
       } catch (err) {
         $('#erro').textContent = 'Não foi possível ler o ficheiro: ' + err.message;
+        $('#entrada').hidden = false; $('#painel').hidden = true;
+      } finally {
+        restaurarBtn();
       }
     };
+    leitor.onerror = () => { $('#erro').textContent = 'Não foi possível ler o ficheiro.'; restaurarBtn(); };
     leitor.readAsArrayBuffer(f);
   }
 
