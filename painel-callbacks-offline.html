@@ -203,7 +203,7 @@ html[data-tema="escuro"] .erro { color: #fbbf24; }
   background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
 }
 .sec-head { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
-.sec-head .idx { font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--primary); text-transform: uppercase; margin-bottom: 8px; }
+.sec-head .idx { font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--primary); text-transform: uppercase; margin-bottom: 8px; }
 .sec-head h2 { font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; color: var(--ink); text-transform: none; margin: 0; }
 .sec-head p { margin-top: 8px; font-size: 14px; color: var(--ink-3); max-width: 70ch; }
 
@@ -254,45 +254,46 @@ tbody tr:hover td { background: color-mix(in srgb, var(--primary) 5%, transparen
 @media print {
   :root { --bg: #fff; --bg-soft: #fff; --panel: #fff; --panel-2: #f7fafc; --ink: #142c3f; --ink-2: #3f5566; --ink-3: #5e7282; --line: #cfdde7; --line-strong: #9cb4c5; --primary: #0f6c8c; }
   html, body { background: #fff !important; height: auto !important; min-height: 0 !important; overflow: visible !important; }
-  body { font-size: 11px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-size: 12px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .shell { min-height: 0 !important; height: auto !important; overflow: visible !important; }
   .topbar { position: static; backdrop-filter: none; background: #fff; padding: 8px 0; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
   .brand-mark { width: 24px; height: 24px; border-radius: 7px; }
   .brand-text strong { font-size: 13px; }
-  .brand-text span { font-size: 11px; }
+  .brand-text span { font-size: 12px; }
   .statusbar, .top-actions, #entrada .acoes, #painel .acoes, .no-print { display: none !important; }
   main { padding: 0; max-width: none; }
   .hero-copy, .panel-card, .panel, .section, .data-head, .kpi { box-shadow: none !important; }
   .data-head { grid-template-columns: 1fr; padding: 14px 16px; margin-bottom: 12px; gap: 6px; break-inside: avoid; page-break-inside: avoid; }
   .data-title { font-size: 24px; }
-  .data-sub { font-size: 11px; margin-top: 2px; }
-  .data-meta { font-size: 10px; padding: 0; margin-bottom: 14px; gap: 6px 14px; }
+  .data-sub { font-size: 12px; margin-top: 2px; }
+  .data-meta { font-size: 12px; padding: 0; margin-bottom: 14px; gap: 6px 14px; }
   .kpi-strip { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-bottom: 14px; }
   .kpi { padding: 10px 12px; break-inside: avoid; page-break-inside: avoid; }
   .kpi-top { margin-bottom: 6px; }
-  .kpi-idx, .kpi-rotulo, .kpi-den { font-size: 9px; }
+  .kpi-idx, .kpi-rotulo, .kpi-den { font-size: 11px; }
+  .kpi-den { font-size: 12px; }
   .kpi-valor { font-size: 22px; }
   .section { padding: 16px 18px; margin-bottom: 14px; break-inside: auto; }
   .sec-head { margin-bottom: 14px; padding-bottom: 10px; break-inside: avoid; page-break-inside: avoid; break-after: avoid; page-break-after: avoid; }
-  .sec-head .idx { font-size: 10px; margin-bottom: 4px; }
+  .sec-head .idx { font-size: 11px; margin-bottom: 4px; }
   .sec-head h2 { font-size: 18px; }
-  .sec-head p { font-size: 11px; margin-top: 4px; }
+  .sec-head p { font-size: 12px; margin-top: 4px; }
   .grid2 { grid-template-columns: 1fr; gap: 12px; }
   .stack { gap: 12px; }
   .panel { padding: 14px; break-inside: avoid; page-break-inside: avoid; overflow: hidden; }
   .panel:has(.tabela-wrap) { break-inside: auto; page-break-inside: auto; }
-  .panel h3 { font-size: 11px; margin-bottom: 10px; padding-bottom: 8px; break-after: avoid; }
+  .panel h3 { font-size: 12px; margin-bottom: 10px; padding-bottom: 8px; break-after: avoid; }
   .chart { height: 260px !important; break-inside: avoid; overflow: visible !important; }
   .chart.tall { height: 300px !important; }
   .chart svg.main-svg { overflow: visible !important; }
-  .chart .textpoint text, .chart .bartext text, .chart .point > text { font-size: 8px !important; }
+  .chart .textpoint text, .chart .bartext text, .chart .point > text { font-size: 10px !important; }
   .tabela-wrap { max-height: none !important; overflow: visible; }
-  table { font-size: 10px; width: 100%; }
+  table { font-size: 12px; width: 100%; }
   thead { display: table-header-group; }
   th, td { padding: 5px 6px; }
-  th { font-size: 9px; }
+  th { font-size: 11px; }
   tr { break-inside: avoid; page-break-inside: avoid; }
-  .footer-note { font-size: 9px; padding-top: 8px; margin-top: 4px; break-inside: avoid; }
+  .footer-note { font-size: 12px; padding-top: 8px; margin-top: 4px; break-inside: avoid; }
   @page { size: A4; margin: 10mm; }
 }
 </style>
@@ -370,7 +371,6 @@ tbody tr:hover td { background: color-mix(in srgb, var(--primary) 5%, transparen
 
       <section class="section" id="dados">
         <div class="sec-head">
-          <div class="idx">01 / Volume</div>
           <h2>Distribuição temporal</h2>
           <p>Contagens por dia, hora, dia da semana e mês.</p>
         </div>
@@ -389,7 +389,6 @@ tbody tr:hover td { background: color-mix(in srgb, var(--primary) 5%, transparen
 
       <section class="section" id="composicao">
         <div class="sec-head">
-          <div class="idx">02 / Composição</div>
           <h2>Categorias, estados e resultados</h2>
           <p>Como os registos se distribuem pelos campos registados.</p>
         </div>
@@ -407,7 +406,6 @@ tbody tr:hover td { background: color-mix(in srgb, var(--primary) 5%, transparen
 
       <section class="section" id="profissionais">
         <div class="sec-head">
-          <div class="idx">03 / Profissionais</div>
           <h2>Volume por mecanográfico</h2>
           <p>Identificação pelo número mecanográfico extraído do registo do agente.</p>
         </div>
@@ -419,7 +417,6 @@ tbody tr:hover td { background: color-mix(in srgb, var(--primary) 5%, transparen
 
       <section class="section" id="tempos">
         <div class="sec-head">
-          <div class="idx">04 / Tempos</div>
           <h2>Resolução e carga horária</h2>
           <p>Indicadores de duração calculados a partir dos registos com datas válidas.</p>
         </div>
@@ -846,7 +843,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     const tabelaHtml = (id) => { const el = document.getElementById(id); return el ? el.innerHTML : ''; };
     const imgTag = (id) => imgs[id] ? '<img src="' + imgs[id] + '" alt="' + esc(charts.find(c=>c.id===id).titulo) + '" style="width:100%;height:auto;display:block">' : '<div class="noimg">Gráfico indisponível</div>';
     const sec = (idx, titulo, sub, body) => {
-      const head = '<div class="sec-head"><div class="idx">' + idx + '</div><h2>' + esc(titulo) + '</h2>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div>';
+      const head = '<div class="sec-head"><h2>' + esc(titulo) + '</h2>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div>';
       // Manter título junto ao primeiro bloco de conteúdo
       let i = 0; while (i < body.length && /\s/.test(body[i])) i++;
       let end = 0;
@@ -875,39 +872,39 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 <style>
   @page { size: A4; margin: 12mm; }
   * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { margin: 0; font-family: "Avenir Next","Segoe UI",Arial,sans-serif; color: #16324a; background: #fff; font-size: 11px; line-height: 1.45; }
+  body { margin: 0; font-family: "Avenir Next","Segoe UI",Arial,sans-serif; color: #16324a; background: #fff; font-size: 12px; line-height: 1.45; }
   .topo { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; padding-bottom:12px; border-bottom:2px solid #1b6b93; margin-bottom:14px; }
   .marca { font-size:12px; font-weight:700; letter-spacing:.08em; color:#1b6b93; text-transform:uppercase; }
   h1 { margin:4px 0 0; font-size:28px; line-height:1.1; letter-spacing:-.02em; }
   .sub { color:#4d6477; font-size:12px; margin-top:4px; }
-  .meta { font-size:10px; color:#6c8293; margin-bottom:14px; display:flex; flex-wrap:wrap; gap:6px 16px; }
+  .meta { font-size:11px; color:#6c8293; margin-bottom:14px; display:flex; flex-wrap:wrap; gap:6px 16px; }
   .meta b { color:#16324a; }
   .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:16px; }
   .kpi { border:1px solid #d6e2eb; border-radius:10px; padding:10px 12px; background:#f7fafc; break-inside:avoid; }
-  .kpi-rotulo { font-size:9px; font-weight:700; color:#6c8293; text-transform:uppercase; letter-spacing:.03em; }
+  .kpi-rotulo { font-size:11px; font-weight:700; color:#6c8293; text-transform:uppercase; letter-spacing:.03em; }
   .kpi-valor { font-size:24px; font-weight:750; letter-spacing:-.02em; margin:4px 0 2px; color:#16324a; }
-  .kpi-den { font-size:9px; color:#6c8293; }
+  .kpi-den { font-size:11px; color:#6c8293; }
   .section { margin-bottom:16px; }
   .sec-head { margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid #d6e2eb; break-after:avoid; page-break-after:avoid; break-inside:avoid; page-break-inside:avoid; }
   .sec-head + * { break-before:avoid; page-break-before:avoid; }
   .keep-together { break-inside:avoid; page-break-inside:avoid; }
-  .idx { font-size:10px; font-weight:700; color:#1b6b93; letter-spacing:.06em; margin-bottom:2px; }
+  .idx { font-size:11px; font-weight:700; color:#1b6b93; letter-spacing:.06em; margin-bottom:2px; }
   h2 { margin:0; font-size:18px; letter-spacing:-.01em; }
-  .sec-head p { margin:3px 0 0; color:#4d6477; font-size:11px; }
+  .sec-head p { margin:3px 0 0; color:#4d6477; font-size:12px; }
   .panel { border:1px solid #d6e2eb; border-radius:10px; padding:12px; margin-bottom:10px; break-inside:avoid; background:#fff; }
-  h3 { margin:0 0 8px; font-size:11px; text-transform:uppercase; letter-spacing:.03em; color:#3f5566; padding-bottom:6px; border-bottom:1px solid #e6eef4; }
+  h3 { margin:0 0 8px; font-size:12px; text-transform:uppercase; letter-spacing:.03em; color:#3f5566; padding-bottom:6px; border-bottom:1px solid #e6eef4; }
   img { max-width:100%; height:auto; }
   .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   .grid2 .panel { margin-bottom:0; }
-  table { width:100%; border-collapse:collapse; font-size:10px; }
+  table { width:100%; border-collapse:collapse; font-size:11px; }
   th,td { padding:5px 6px; border-bottom:1px solid #e6eef4; text-align:left; vertical-align:top; }
-  th { font-size:9px; color:#6c8293; text-transform:uppercase; letter-spacing:.03em; background:#f7fafc; }
+  th { font-size:11px; color:#6c8293; text-transform:uppercase; letter-spacing:.03em; background:#f7fafc; }
   td { color:#3f5566; font-variant-numeric:tabular-nums; }
   td b { color:#16324a; }
   .num, th.num { text-align:right; }
   tr { break-inside:avoid; }
   thead { display:table-header-group; }
-  .foot { margin-top:10px; padding-top:8px; border-top:1px solid #d6e2eb; font-size:9px; color:#6c8293; }
+  .foot { margin-top:10px; padding-top:8px; border-top:1px solid #d6e2eb; font-size:12px; color:#6c8293; }
   .noimg { padding:30px; text-align:center; color:#6c8293; background:#f7fafc; border-radius:8px; }
   .no-print { margin-bottom:12px; }
   .no-print button { background:#1b6b93; color:#fff; border:0; padding:10px 14px; border-radius:8px; font:600 13px "Avenir Next","Segoe UI",Arial,sans-serif; cursor:pointer; }
