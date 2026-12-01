@@ -774,56 +774,116 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   }
 
   /* ---------------- PDF ---------------- */
-  let temaAntesDeImprimir = null;
-  function redimensionarGraficos() {
-    if (!window.Plotly) return;
-    const imprimindo = window.matchMedia('print').matches;
-    $$('.chart').forEach((n) => {
-      try {
-        const h = Math.round(n.getBoundingClientRect().height);
-        const base = imprimindo
-          ? { height: h, autosize: true, 'font.size': 10, 'xaxis.tickfont.size': 9, 'yaxis.tickfont.size': 9, 'legend.font.size': 9, 'margin.b': 72, 'margin.t': 44, 'margin.l': 56, 'margin.r': 20 }
-          : { autosize: true, 'font.size': 12, 'xaxis.tickfont.size': 12, 'yaxis.tickfont.size': 12, 'legend.font.size': 12 };
-        if (imprimindo && h > 0) Plotly.relayout(n, base);
-        else Plotly.relayout(n, base);
-        // Ajustar tamanho das etiquetas de valores nas barras para impressão
-        const data = n.data || [];
-        const sizes = data.map((t) => (t && t.text ? (imprimindo ? 8 : 11) : null));
-        if (sizes.some((v) => v !== null)) {
-          const idx = sizes.map((v, i) => v !== null ? i : -1).filter((i) => i >= 0);
-          Plotly.restyle(n, { 'textfont.size': imprimindo ? 8 : 11 }, idx);
-        }
-        Plotly.Plots.resize(n);
-      } catch (e) {}
-    });
+  /* ---------------- PDF (página secundária A4) ---------------- */
+  async function capturarGrafico(id, w, h) {
+    const n = document.getElementById(id);
+    if (!n || !window.Plotly) return '';
+    try {
+      await Plotly.relayout(n, { width: w, height: h, autosize: false, 'font.size': 11, 'xaxis.tickfont.size': 10, 'yaxis.tickfont.size': 10, 'legend.font.size': 10, 'margin.b': 70, 'margin.t': 44, 'margin.l': 58, 'margin.r': 24 });
+      const data = n.data || [];
+      const idx = data.map((t, i) => (t && t.text ? i : -1)).filter((i) => i >= 0);
+      if (idx.length) await Plotly.restyle(n, { 'textfont.size': 9 }, idx);
+      await Plotly.Plots.resize(n);
+      await new Promise((r) => setTimeout(r, 120));
+      return await Plotly.toImage(n, { format: 'png', width: w, height: h, scale: 2 });
+    } catch (e) { return ''; }
   }
-  function prepararImpressao() {
-    if (!temaAntesDeImprimir) temaAntesDeImprimir = document.documentElement.getAttribute('data-tema') || 'claro';
-    if (document.documentElement.getAttribute('data-tema') !== 'claro') aplicarTema('claro');
-    setTimeout(redimensionarGraficos, 60);
-  }
-  function restaurarAposImpressao() {
-    const t = temaAntesDeImprimir;
-    temaAntesDeImprimir = null;
-    if (t && t !== 'claro') aplicarTema(t);
-    setTimeout(redimensionarGraficos, 180);
-  }
-  window.addEventListener('beforeprint', () => { if (DADOS) prepararImpressao(); });
-  window.addEventListener('afterprint', restaurarAposImpressao);
-  function exportarPDF() {
-    if (!temaAntesDeImprimir) temaAntesDeImprimir = document.documentElement.getAttribute('data-tema') || 'claro';
-    const tituloAntes = document.title;
-    const nome = DADOS && DADOS.nome ? DADOS.nome : 'SARA';
-    document.title = 'SARA - ' + nome;
-    const restaurarTitulo = () => { document.title = tituloAntes; window.removeEventListener('afterprint', restaurarTitulo); };
-    window.addEventListener('afterprint', restaurarTitulo);
-    const imprimir = () => { redimensionarGraficos(); setTimeout(() => { redimensionarGraficos(); window.print(); }, 350); };
-    if (document.documentElement.getAttribute('data-tema') !== 'claro') {
-      aplicarTema('claro');
-      setTimeout(imprimir, 450);
+
+  async function exportarPDF() {
+    if (!DADOS) return;
+    const temaAnterior = document.documentElement.getAttribute('data-tema') || 'claro';
+    if (temaAnterior !== 'claro') { aplicarTema('claro'); await new Promise((r) => setTimeout(r, 450)); }
+
+    const charts = [
+      { id: 'ch-serie', titulo: 'Chamadas por dia', w: 1040, h: 340 },
+      { id: 'ch-hora', titulo: 'Por hora', w: 1040, h: 300 },
+      { id: 'ch-semana', titulo: 'Por dia da semana', w: 1040, h: 300 },
+      { id: 'ch-mes', titulo: 'Por mês', w: 1040, h: 300 },
+      { id: 'ch-cat', titulo: 'Categoria', w: 1040, h: 300 },
+      { id: 'ch-est', titulo: 'Estado', w: 1040, h: 300 },
+      { id: 'ch-ag', titulo: 'Chamadas e fechadas por mecanográfico', w: 1040, h: 340 },
+      { id: 'ch-dur', titulo: 'Distribuição por percentis', w: 1040, h: 300 }
+    ];
+    const imgs = {};
+    for (const c of charts) imgs[c.id] = await capturarGrafico(c.id, c.w, c.h);
+
+    // Restaurar tema e layout original
+    if (temaAnterior !== 'claro') {
+      aplicarTema(temaAnterior);
     } else {
-      imprimir();
+      renderPainel();
     }
+
+    const d = DADOS;
+    const periodo = d.periodo.min.toISOString().slice(0, 10) + ' — ' + d.periodo.max.toISOString().slice(0, 10);
+    const kpis = [
+      ['Chamadas registadas', fmt(d.total), periodo],
+      ['Profissionais identificados', fmt(Object.keys(d.porAgente).filter((k) => k !== '(sem número)').length), 'nº mecanográfico'],
+      ['Chamadas fechadas', pct(d.porEst.Fechado || 0, d.total), fmt(d.porEst.Fechado || 0) + ' / ' + fmt(d.total)],
+      ['Resolução mediana', d.min.mediana != null ? d.min.mediana.toFixed(1) + ' min' : '—', d.min.p90 != null ? 'P90 ' + d.min.p90.toFixed(1) + ' min' : '—']
+    ];
+    const kpiHtml = kpis.map((k) => '<div class="kpi"><div class="kpi-rotulo">' + esc(k[0]) + '</div><div class="kpi-valor">' + esc(k[1]) + '</div><div class="kpi-den">' + esc(k[2]) + '</div></div>').join('');
+    const tabelaHtml = (id) => { const el = document.getElementById(id); return el ? el.innerHTML : ''; };
+    const imgTag = (id) => imgs[id] ? '<img src="' + imgs[id] + '" alt="' + esc(charts.find(c=>c.id===id).titulo) + '" style="width:100%;height:auto;display:block">' : '<div class="noimg">Gráfico indisponível</div>';
+    const sec = (idx, titulo, sub, body) => '<section class="section"><div class="sec-head"><div class="idx">' + idx + '</div><h2>' + esc(titulo) + '</h2>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div>' + body + '</section>';
+    const panel = (titulo, body) => '<div class="panel">' + (titulo ? '<h3>' + esc(titulo) + '</h3>' : '') + body + '</div>';
+
+    const report = `<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><title>SARA - ${esc(d.nome)}</title>
+<style>
+  @page { size: A4; margin: 12mm; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: "Avenir Next","Segoe UI",Arial,sans-serif; color: #16324a; background: #fff; font-size: 11px; line-height: 1.45; }
+  .topo { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; padding-bottom:12px; border-bottom:2px solid #1b6b93; margin-bottom:14px; }
+  .marca { font-size:12px; font-weight:700; letter-spacing:.08em; color:#1b6b93; text-transform:uppercase; }
+  h1 { margin:4px 0 0; font-size:28px; line-height:1.1; letter-spacing:-.02em; }
+  .sub { color:#4d6477; font-size:12px; margin-top:4px; }
+  .meta { font-size:10px; color:#6c8293; margin-bottom:14px; display:flex; flex-wrap:wrap; gap:6px 16px; }
+  .meta b { color:#16324a; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:16px; }
+  .kpi { border:1px solid #d6e2eb; border-radius:10px; padding:10px 12px; background:#f7fafc; break-inside:avoid; }
+  .kpi-rotulo { font-size:9px; font-weight:700; color:#6c8293; text-transform:uppercase; letter-spacing:.03em; }
+  .kpi-valor { font-size:24px; font-weight:750; letter-spacing:-.02em; margin:4px 0 2px; color:#16324a; }
+  .kpi-den { font-size:9px; color:#6c8293; }
+  .section { margin-bottom:16px; }
+  .sec-head { margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid #d6e2eb; break-after:avoid; }
+  .idx { font-size:10px; font-weight:700; color:#1b6b93; letter-spacing:.06em; margin-bottom:2px; }
+  h2 { margin:0; font-size:18px; letter-spacing:-.01em; }
+  .sec-head p { margin:3px 0 0; color:#4d6477; font-size:11px; }
+  .panel { border:1px solid #d6e2eb; border-radius:10px; padding:12px; margin-bottom:10px; break-inside:avoid; background:#fff; }
+  h3 { margin:0 0 8px; font-size:11px; text-transform:uppercase; letter-spacing:.03em; color:#3f5566; padding-bottom:6px; border-bottom:1px solid #e6eef4; }
+  img { max-width:100%; height:auto; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .grid2 .panel { margin-bottom:0; }
+  table { width:100%; border-collapse:collapse; font-size:10px; }
+  th,td { padding:5px 6px; border-bottom:1px solid #e6eef4; text-align:left; vertical-align:top; }
+  th { font-size:9px; color:#6c8293; text-transform:uppercase; letter-spacing:.03em; background:#f7fafc; }
+  td { color:#3f5566; font-variant-numeric:tabular-nums; }
+  td b { color:#16324a; }
+  .num, th.num { text-align:right; }
+  tr { break-inside:avoid; }
+  thead { display:table-header-group; }
+  .foot { margin-top:10px; padding-top:8px; border-top:1px solid #d6e2eb; font-size:9px; color:#6c8293; }
+  .noimg { padding:30px; text-align:center; color:#6c8293; background:#f7fafc; border-radius:8px; }
+  .no-print { margin-bottom:12px; }
+  .no-print button { background:#1b6b93; color:#fff; border:0; padding:10px 14px; border-radius:8px; font:600 13px "Avenir Next","Segoe UI",Arial,sans-serif; cursor:pointer; }
+  @media print { .no-print { display:none !important; } }
+</style></head><body>
+<div class="no-print"><button onclick="window.print()">Guardar PDF</button></div>
+<div class="topo"><div><div class="marca">SARA</div><h1>${esc(d.nome)}</h1><div class="sub">${esc(d.ficheiro || '')}</div></div><div style="text-align:right;font-size:10px;color:#6c8293">Relatório de callbacks<br>${esc(periodo)}</div></div>
+<div class="meta"><span>Unidade <b>${esc(d.nome)}</b></span><span>Ficheiro <b>${esc(d.ficheiro || '')}</b></span><span>Período <b>${esc(periodo)}</b></span></div>
+<div class="kpis">${kpiHtml}</div>
+${sec('01 / Volume', 'Distribuição temporal', 'Contagens por dia, hora, dia da semana e mês.', panel('Chamadas por dia', imgTag('ch-serie')) + '<div class="grid2">' + panel('Por hora', imgTag('ch-hora')) + panel('Por dia da semana', imgTag('ch-semana')) + '</div><div style="height:10px"></div>' + panel('Por mês', imgTag('ch-mes')))}
+${sec('02 / Composição', 'Categorias, estados e resultados', 'Como os registos se distribuem pelos campos registados.', '<div class="grid2">' + panel('Categoria', imgTag('ch-cat')) + panel('Estado', imgTag('ch-est')) + '</div>')}
+${sec('03 / Profissionais', 'Volume por mecanográfico', 'Identificação pelo número mecanográfico extraído do registo do agente.', panel('Chamadas e fechadas por mecanográfico', imgTag('ch-ag')) + panel('Detalhe por mecanográfico', '<table><thead><tr><th>Mecanográfico</th><th class="num">N</th><th class="num">Fechadas</th><th class="num">%</th><th class="num">Mediana</th><th class="num">P90</th></tr></thead><tbody>' + tabelaHtml('tb-agentes') + '</tbody></table>'))}
+${sec('04 / Tempos', 'Resolução e carga horária', 'Indicadores de duração calculados a partir dos registos com datas válidas.', '<div class="grid2">' + panel('Distribuição por percentis', imgTag('ch-dur')) + panel('Indicadores', '<table><thead><tr><th>Indicador</th><th class="num">Valor</th></tr></thead><tbody>' + tabelaHtml('tb-resumo') + '</tbody></table>') + '</div><div style="height:10px"></div>' + panel('Chamadas por hora', '<table><thead><tr><th>Hora</th><th class="num">N</th></tr></thead><tbody>' + tabelaHtml('tb-horas') + '</tbody></table>'))}
+${sec('05 / Registos', 'Dias e categorias', 'Tabelas de apoio para leitura rápida.', '<div class="grid2">' + panel('Dias com mais chamadas', '<table><thead><tr><th>Data</th><th class="num">N</th></tr></thead><tbody>' + tabelaHtml('tb-dias') + '</tbody></table>') + panel('Categorias', '<table><thead><tr><th>Categoria</th><th class="num">N</th></tr></thead><tbody>' + tabelaHtml('tb-cat') + '</tbody></table>') + '</div>')}
+<div class="foot">SARA · ${esc(d.nome)} · ${esc(d.ficheiro || '')} · ${esc(periodo)} · Gerado localmente no navegador</div>
+<script>window.onload=function(){setTimeout(function(){window.print()},500)};<\/script>
+</body></html>`;
+    const blob = new Blob([report], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    window.open(url, '_blank');
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
   }
 
   /* ---------------- Restaurar dados embutidos ---------------- */
