@@ -11,6 +11,30 @@
 <script defer src="assets/app.js"></script>
 </head>
 <body data-page="tempos">
+<div id="gate" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(244,248,251,.96);backdrop-filter:blur(8px);padding:24px;font-family:'Avenir Next','Segoe UI',Arial,sans-serif">
+  <form id="gate-form" style="width:min(100%,420px);background:#fff;border:1px solid #d6e2eb;border-radius:16px;padding:28px;box-shadow:0 8px 30px rgba(22,50,74,.08)">
+    <div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6c8293;margin-bottom:8px">Acesso reservado</div>
+    <h2 style="margin:0 0 8px;font-size:28px;line-height:1.1;letter-spacing:-.02em;color:#16324a">USF Ramalde</h2>
+    <p style="margin:0 0 20px;font-size:14px;color:#4d6477;line-height:1.6">Introduza a palavra-passe para aceder ao dashboard.</p>
+    <label style="display:block;font-size:13px;font-weight:650;color:#4d6477;margin-bottom:8px" for="gate-pw">Palavra-passe</label>
+    <input id="gate-pw" type="password" autocomplete="current-password" style="width:100%;padding:12px 14px;border:1px solid #d6e2eb;border-radius:10px;font:inherit;color:#16324a;background:#f7fafc;margin-bottom:12px">
+    <div id="gate-err" style="min-height:20px;font-size:13px;color:#b45309;margin-bottom:8px"></div>
+    <button type="submit" style="width:100%;padding:12px 14px;border:0;border-radius:10px;background:#1b6b93;color:#fff;font:600 14px inherit;cursor:pointer">Entrar</button>
+  </form>
+</div>
+<script>
+(function(){var k='sara-ramalde-auth',h='72bc7142d220543096d0e07a1a3fbc06c71fca77b98a905a9000c324e16462f7';
+function ok(){try{return sessionStorage.getItem(k)==='1'}catch(e){return false}}
+function hex(buf){return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0')}).join('')}
+async function hash(v){if(window.crypto&&crypto.subtle){var d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));return hex(d)}var s=0;for(var i=0;i<v.length;i++){s=((s<<5)-s)+v.charCodeAt(i);s|=0}return String(s)}
+var g=document.getElementById('gate');if(ok()){g.remove();return;}
+document.documentElement.style.overflow='hidden';
+document.getElementById('gate-form').addEventListener('submit',async function(e){e.preventDefault();
+var v=document.getElementById('gate-pw').value,hh=await hash(v);
+if(hh===h){try{sessionStorage.setItem(k,'1')}catch(e){}document.documentElement.style.overflow='';g.remove();}
+else{document.getElementById('gate-err').textContent='Palavra-passe incorreta.';document.getElementById('gate-pw').focus();}
+});
+})();</script>
 <div class="shell">
   <aside class="sidebar">
     <div class="brand">USF Ramalde<span>Callbacks SARA · 2026</span></div>
