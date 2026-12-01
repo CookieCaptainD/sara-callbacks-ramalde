@@ -829,7 +829,30 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     const kpiHtml = kpis.map((k) => '<div class="kpi"><div class="kpi-rotulo">' + esc(k[0]) + '</div><div class="kpi-valor">' + esc(k[1]) + '</div><div class="kpi-den">' + esc(k[2]) + '</div></div>').join('');
     const tabelaHtml = (id) => { const el = document.getElementById(id); return el ? el.innerHTML : ''; };
     const imgTag = (id) => imgs[id] ? '<img src="' + imgs[id] + '" alt="' + esc(charts.find(c=>c.id===id).titulo) + '" style="width:100%;height:auto;display:block">' : '<div class="noimg">Gráfico indisponível</div>';
-    const sec = (idx, titulo, sub, body) => '<section class="section"><div class="sec-head"><div class="idx">' + idx + '</div><h2>' + esc(titulo) + '</h2>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div>' + body + '</section>';
+    const sec = (idx, titulo, sub, body) => {
+      const head = '<div class="sec-head"><div class="idx">' + idx + '</div><h2>' + esc(titulo) + '</h2>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div>';
+      // Manter título junto ao primeiro bloco de conteúdo
+      let i = 0; while (i < body.length && /\s/.test(body[i])) i++;
+      let end = 0;
+      if (body.slice(i).startsWith('<div') || body.slice(i).startsWith('<table')) {
+        const tag = body.slice(i).startsWith('<table') ? 'table' : 'div';
+        let depth = 0; let j = i; const openRe = new RegExp('<' + tag + '\\b', 'gi'); const closeRe = new RegExp('<\\/' + tag + '>', 'gi');
+        // simple depth count
+        while (j < body.length) {
+          openRe.lastIndex = j; closeRe.lastIndex = j;
+          const o = openRe.exec(body); const c = closeRe.exec(body);
+          if (!c) { j = body.length; break; }
+          if (o && o.index < c.index) { depth++; j = o.index + 1; }
+          else { depth--; j = c.index + tag.length + 3; if (depth <= 0) { end = j; break; } }
+        }
+      }
+      if (end > 0) {
+        const first = body.slice(0, end);
+        const rest = body.slice(end);
+        return '<section class="section"><div class="keep-together">' + head + first + '</div>' + rest + '</section>';
+      }
+      return '<section class="section"><div class="keep-together">' + head + body + '</div></section>';
+    };
     const panel = (titulo, body) => '<div class="panel">' + (titulo ? '<h3>' + esc(titulo) + '</h3>' : '') + body + '</div>';
 
     const report = `<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><title>SARA - ${esc(d.nome)}</title>
@@ -851,6 +874,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   .section { margin-bottom:16px; }
   .sec-head { margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid #d6e2eb; break-after:avoid; page-break-after:avoid; break-inside:avoid; page-break-inside:avoid; }
   .sec-head + * { break-before:avoid; page-break-before:avoid; }
+  .keep-together { break-inside:avoid; page-break-inside:avoid; }
   .idx { font-size:10px; font-weight:700; color:#1b6b93; letter-spacing:.06em; margin-bottom:2px; }
   h2 { margin:0; font-size:18px; letter-spacing:-.01em; }
   .sec-head p { margin:3px 0 0; color:#4d6477; font-size:11px; }
