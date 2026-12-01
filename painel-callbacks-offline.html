@@ -254,42 +254,42 @@ tbody tr:hover td { background: color-mix(in srgb, var(--primary) 5%, transparen
 @media print {
   :root { --bg: #fff; --bg-soft: #fff; --panel: #fff; --panel-2: #f7fafc; --ink: #142c3f; --ink-2: #3f5566; --ink-3: #5e7282; --line: #cfdde7; --line-strong: #9cb4c5; --primary: #0f6c8c; }
   html, body { background: #fff !important; }
-  body { font-size: 11px; }
-  .topbar { position: static; backdrop-filter: none; background: #fff; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  body { font-size: 11px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .topbar { position: static; backdrop-filter: none; background: #fff; padding: 8px 0; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
   .brand-mark { width: 24px; height: 24px; border-radius: 7px; }
   .brand-text strong { font-size: 13px; }
   .brand-text span { font-size: 11px; }
   .statusbar, .top-actions, #entrada .acoes, #painel .acoes, .no-print { display: none !important; }
   main { padding: 0; max-width: none; }
   .hero-copy, .panel-card, .panel, .section, .data-head, .kpi { box-shadow: none !important; }
-  .data-head { padding: 14px 16px; margin-bottom: 10px; gap: 12px; break-inside: avoid; }
+  .data-head { grid-template-columns: 1fr; padding: 14px 16px; margin-bottom: 12px; gap: 6px; break-inside: avoid; page-break-inside: avoid; }
   .data-title { font-size: 24px; }
-  .data-sub { font-size: 11px; margin-top: 4px; }
-  .data-meta { font-size: 10px; padding: 0; margin-bottom: 10px; gap: 8px 14px; }
-  .kpi-strip { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; margin-bottom: 10px; }
-  .kpi { padding: 10px 12px; break-inside: avoid; }
-  .kpi-top { margin-bottom: 8px; }
+  .data-sub { font-size: 11px; margin-top: 2px; }
+  .data-meta { font-size: 10px; padding: 0; margin-bottom: 14px; gap: 6px 14px; }
+  .kpi-strip { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-bottom: 14px; }
+  .kpi { padding: 10px 12px; break-inside: avoid; page-break-inside: avoid; }
+  .kpi-top { margin-bottom: 6px; }
   .kpi-idx, .kpi-rotulo, .kpi-den { font-size: 9px; }
   .kpi-valor { font-size: 22px; }
-  .section { padding: 14px 16px; margin-bottom: 10px; break-inside: auto; }
-  .sec-head { margin-bottom: 12px; padding-bottom: 10px; }
+  .section { padding: 16px 18px; margin-bottom: 14px; break-inside: auto; }
+  .sec-head { margin-bottom: 14px; padding-bottom: 10px; break-inside: avoid; page-break-inside: avoid; break-after: avoid; page-break-after: avoid; }
   .sec-head .idx { font-size: 10px; margin-bottom: 4px; }
   .sec-head h2 { font-size: 18px; }
   .sec-head p { font-size: 11px; margin-top: 4px; }
-  .panel { padding: 12px; break-inside: avoid; }
-  .panel h3 { font-size: 11px; margin-bottom: 8px; padding-bottom: 8px; }
-  .chart { height: 190px !important; break-inside: avoid; }
-  .chart.tall { height: 220px !important; }
+  .grid2 { grid-template-columns: 1fr; gap: 12px; }
+  .stack { gap: 12px; }
+  .panel { padding: 14px; break-inside: avoid; page-break-inside: avoid; overflow: visible; }
+  .panel h3 { font-size: 11px; margin-bottom: 10px; padding-bottom: 8px; }
+  .chart { height: 230px !important; break-inside: avoid; overflow: hidden !important; }
+  .chart.tall { height: 260px !important; }
   .chart .textpoint, .chart .bartext { display: none !important; }
-  .grid2 { gap: 10px; }
-  .stack { gap: 10px; }
   .tabela-wrap { max-height: none !important; overflow: visible; }
   table { font-size: 10px; }
   th, td { padding: 5px 6px; }
   th { font-size: 9px; }
-  .footer-note { font-size: 9px; padding-top: 4px; }
+  tr { break-inside: avoid; page-break-inside: avoid; }
+  .footer-note { font-size: 9px; padding-top: 6px; margin-top: 4px; break-inside: avoid; }
   @page { size: A4; margin: 10mm; }
-  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 </style>
 </head>
