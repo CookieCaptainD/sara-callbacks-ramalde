@@ -253,8 +253,9 @@ tbody tr:hover td { background: color-mix(in srgb, var(--primary) 5%, transparen
 
 @media print {
   :root { --bg: #fff; --bg-soft: #fff; --panel: #fff; --panel-2: #f7fafc; --ink: #142c3f; --ink-2: #3f5566; --ink-3: #5e7282; --line: #cfdde7; --line-strong: #9cb4c5; --primary: #0f6c8c; }
-  html, body { background: #fff !important; }
+  html, body { background: #fff !important; height: auto !important; min-height: 0 !important; overflow: visible !important; }
   body { font-size: 11px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .shell { min-height: 0 !important; height: auto !important; overflow: visible !important; }
   .topbar { position: static; backdrop-filter: none; background: #fff; padding: 8px 0; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
   .brand-mark { width: 24px; height: 24px; border-radius: 7px; }
   .brand-text strong { font-size: 13px; }
@@ -810,12 +811,17 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   window.addEventListener('afterprint', restaurarAposImpressao);
   function exportarPDF() {
     if (!temaAntesDeImprimir) temaAntesDeImprimir = document.documentElement.getAttribute('data-tema') || 'claro';
+    const tituloAntes = document.title;
+    const nome = DADOS && DADOS.nome ? DADOS.nome : 'SARA';
+    document.title = 'SARA - ' + nome;
+    const restaurarTitulo = () => { document.title = tituloAntes; window.removeEventListener('afterprint', restaurarTitulo); };
+    window.addEventListener('afterprint', restaurarTitulo);
+    const imprimir = () => { redimensionarGraficos(); setTimeout(() => { redimensionarGraficos(); window.print(); }, 350); };
     if (document.documentElement.getAttribute('data-tema') !== 'claro') {
       aplicarTema('claro');
-      setTimeout(() => { redimensionarGraficos(); setTimeout(() => window.print(), 280); }, 420);
+      setTimeout(imprimir, 450);
     } else {
-      redimensionarGraficos();
-      setTimeout(() => window.print(), 200);
+      imprimir();
     }
   }
 
