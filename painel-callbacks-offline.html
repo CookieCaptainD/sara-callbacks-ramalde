@@ -279,11 +279,11 @@ tbody tr:hover td { background: color-mix(in srgb, var(--primary) 5%, transparen
   .sec-head p { font-size: 11px; margin-top: 4px; }
   .grid2 { grid-template-columns: 1fr; gap: 12px; }
   .stack { gap: 12px; }
-  .panel { padding: 14px; break-inside: avoid; page-break-inside: avoid; overflow: visible; }
+  .panel { padding: 14px; break-inside: avoid; page-break-inside: avoid; overflow: hidden; }
   .panel:has(.tabela-wrap) { break-inside: auto; page-break-inside: auto; }
   .panel h3 { font-size: 11px; margin-bottom: 10px; padding-bottom: 8px; break-after: avoid; }
-  .chart { height: 240px !important; break-inside: avoid; overflow: visible !important; }
-  .chart.tall { height: 280px !important; }
+  .chart { height: 260px !important; break-inside: avoid; overflow: visible !important; }
+  .chart.tall { height: 300px !important; }
   .chart svg.main-svg { overflow: visible !important; }
   .chart .textpoint text, .chart .bartext text, .chart .point > text { font-size: 8px !important; }
   .tabela-wrap { max-height: none !important; overflow: visible; }
@@ -782,7 +782,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       try {
         const h = Math.round(n.getBoundingClientRect().height);
         const base = imprimindo
-          ? { height: h, autosize: true, 'font.size': 10, 'xaxis.tickfont.size': 9, 'yaxis.tickfont.size': 9, 'legend.font.size': 9, 'margin.b': 64, 'margin.t': 40 }
+          ? { height: h, autosize: true, 'font.size': 10, 'xaxis.tickfont.size': 9, 'yaxis.tickfont.size': 9, 'legend.font.size': 9, 'margin.b': 72, 'margin.t': 44, 'margin.l': 56, 'margin.r': 20 }
           : { autosize: true, 'font.size': 12, 'xaxis.tickfont.size': 12, 'yaxis.tickfont.size': 12, 'legend.font.size': 12 };
         if (imprimindo && h > 0) Plotly.relayout(n, base);
         else Plotly.relayout(n, base);
