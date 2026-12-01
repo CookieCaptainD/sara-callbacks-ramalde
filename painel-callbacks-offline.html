@@ -877,13 +877,13 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   .marca { font-size:12px; font-weight:700; letter-spacing:.08em; color:#1b6b93; text-transform:uppercase; }
   h1 { margin:4px 0 0; font-size:28px; line-height:1.1; letter-spacing:-.02em; }
   .sub { color:#4d6477; font-size:12px; margin-top:4px; }
-  .meta { font-size:11px; color:#6c8293; margin-bottom:14px; display:flex; flex-wrap:wrap; gap:6px 16px; }
+  .meta { font-size:11px; color:#4d6477; margin-bottom:14px; display:flex; flex-wrap:wrap; gap:6px 16px; }
   .meta b { color:#16324a; }
   .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:16px; }
   .kpi { border:1px solid #d6e2eb; border-radius:10px; padding:10px 12px; background:#f7fafc; break-inside:avoid; }
-  .kpi-rotulo { font-size:11px; font-weight:700; color:#6c8293; text-transform:uppercase; letter-spacing:.03em; }
+  .kpi-rotulo { font-size:11px; font-weight:700; color:#4d6477; text-transform:uppercase; letter-spacing:.03em; }
   .kpi-valor { font-size:24px; font-weight:750; letter-spacing:-.02em; margin:4px 0 2px; color:#16324a; }
-  .kpi-den { font-size:11px; color:#6c8293; }
+  .kpi-den { font-size:11px; color:#4d6477; }
   .section { margin-bottom:16px; }
   .sec-head { margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid #d6e2eb; break-after:avoid; page-break-after:avoid; break-inside:avoid; page-break-inside:avoid; }
   .sec-head + * { break-before:avoid; page-break-before:avoid; }
@@ -898,20 +898,20 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   .grid2 .panel { margin-bottom:0; }
   table { width:100%; border-collapse:collapse; font-size:11px; }
   th,td { padding:5px 6px; border-bottom:1px solid #e6eef4; text-align:left; vertical-align:top; }
-  th { font-size:11px; color:#6c8293; text-transform:uppercase; letter-spacing:.03em; background:#f7fafc; }
+  th { font-size:11px; color:#4d6477; text-transform:uppercase; letter-spacing:.03em; background:#f7fafc; }
   td { color:#3f5566; font-variant-numeric:tabular-nums; }
   td b { color:#16324a; }
   .num, th.num { text-align:right; }
   tr { break-inside:avoid; }
   thead { display:table-header-group; }
-  .foot { margin-top:10px; padding-top:8px; border-top:1px solid #d6e2eb; font-size:12px; color:#6c8293; }
-  .noimg { padding:30px; text-align:center; color:#6c8293; background:#f7fafc; border-radius:8px; }
+  .foot { margin-top:10px; padding-top:8px; border-top:1px solid #d6e2eb; font-size:12px; color:#4d6477; }
+  .noimg { padding:30px; text-align:center; color:#4d6477; background:#f7fafc; border-radius:8px; }
   .no-print { margin-bottom:12px; }
   .no-print button { background:#1b6b93; color:#fff; border:0; padding:10px 14px; border-radius:8px; font:600 13px "Avenir Next","Segoe UI",Arial,sans-serif; cursor:pointer; }
   @media print { .no-print { display:none !important; } }
 </style></head><body>
 <div class="no-print"><button onclick="window.print()">Guardar PDF</button></div>
-<div class="topo"><div><div class="marca">SARA</div><h1>${esc(d.nome)}</h1><div class="sub">${esc(d.ficheiro || '')}</div></div><div style="text-align:right;font-size:10px;color:#6c8293">Relatório de callbacks<br>${esc(periodo)}</div></div>
+<div class="topo"><div><div class="marca">SARA</div><h1>${esc(d.nome)}</h1><div class="sub">${esc(d.ficheiro || '')}</div></div><div style="text-align:right;font-size:10px;color:#4d6477">Relatório de callbacks<br>${esc(periodo)}</div></div>
 <div class="meta"><span>Unidade <b>${esc(d.nome)}</b></span><span>Ficheiro <b>${esc(d.ficheiro || '')}</b></span><span>Período <b>${esc(periodo)}</b></span></div>
 <div class="kpis">${kpiHtml}</div>
 ${sec('01 / Volume', 'Distribuição temporal', 'Contagens por dia, hora, dia da semana e mês.', panel('Chamadas por dia', imgTag('ch-serie')) + panel('Por hora', imgTag('ch-hora')) + panel('Por dia da semana', imgTag('ch-semana')) + panel('Por mês', imgTag('ch-mes')))}
