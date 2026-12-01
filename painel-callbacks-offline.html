@@ -279,16 +279,18 @@ tbody tr:hover td { background: color-mix(in srgb, var(--primary) 5%, transparen
   .grid2 { grid-template-columns: 1fr; gap: 12px; }
   .stack { gap: 12px; }
   .panel { padding: 14px; break-inside: avoid; page-break-inside: avoid; overflow: visible; }
-  .panel h3 { font-size: 11px; margin-bottom: 10px; padding-bottom: 8px; }
+  .panel:has(.tabela-wrap) { break-inside: auto; page-break-inside: auto; }
+  .panel h3 { font-size: 11px; margin-bottom: 10px; padding-bottom: 8px; break-after: avoid; }
   .chart { height: 230px !important; break-inside: avoid; overflow: hidden !important; }
   .chart.tall { height: 260px !important; }
   .chart .textpoint text, .chart .bartext text, .chart .point > text { font-size: 8px !important; }
   .tabela-wrap { max-height: none !important; overflow: visible; }
-  table { font-size: 10px; }
+  table { font-size: 10px; width: 100%; }
+  thead { display: table-header-group; }
   th, td { padding: 5px 6px; }
   th { font-size: 9px; }
   tr { break-inside: avoid; page-break-inside: avoid; }
-  .footer-note { font-size: 9px; padding-top: 6px; margin-top: 4px; break-inside: avoid; }
+  .footer-note { font-size: 9px; padding-top: 8px; margin-top: 4px; break-inside: avoid; }
   @page { size: A4; margin: 10mm; }
 }
 </style>
@@ -687,8 +689,8 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
       margin: { l: 52, r: 18, t: 18, b: 52 },
       showlegend: false,
       hoverlabel: { bgcolor: C.ink, bordercolor: C.ink, font: { color: C.paper, size: 12, family: '"Avenir Next", "Segoe UI", Arial, sans-serif' } },
-      xaxis: { gridcolor: C.grid, linecolor: C.line, zerolinecolor: C.line, tickfont: { color: C.ink2, size: 10 }, automargin: true },
-      yaxis: { gridcolor: C.grid, linecolor: C.line, zerolinecolor: C.line, tickfont: { color: C.ink2, size: 10 }, automargin: true }
+      xaxis: { gridcolor: C.grid, linecolor: C.mute, zerolinecolor: C.grid, showline: true, linewidth: 1, ticks: 'outside', ticklen: 4, tickwidth: 1, tickcolor: C.mute, tickfont: { color: C.ink2, size: 10 }, automargin: true },
+      yaxis: { gridcolor: C.grid, linecolor: C.mute, zerolinecolor: C.grid, showline: true, linewidth: 1, ticks: 'outside', ticklen: 4, tickwidth: 1, tickcolor: C.mute, tickfont: { color: C.ink2, size: 10 }, automargin: true }
     }, extra || {});
   }
 
