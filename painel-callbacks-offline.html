@@ -791,6 +791,10 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
 
   async function exportarPDF() {
     if (!DADOS) return;
+    const btn = $('#exportar-pdf');
+    const txtAntes = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'A preparar PDF…'; btn.setAttribute('aria-busy', 'true'); }
+    try {
     const temaAnterior = document.documentElement.getAttribute('data-tema') || 'claro';
     if (temaAnterior !== 'claro') { aplicarTema('claro'); await new Promise((r) => setTimeout(r, 450)); }
 
@@ -884,6 +888,9 @@ ${sec('05 / Registos', 'Dias e categorias', 'Tabelas de apoio para leitura rápi
     const url = URL.createObjectURL(blob);
     window.open(url, '_blank');
     setTimeout(() => URL.revokeObjectURL(url), 60000);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = txtAntes; btn.removeAttribute('aria-busy'); }
+    }
   }
 
   /* ---------------- Restaurar dados embutidos ---------------- */
