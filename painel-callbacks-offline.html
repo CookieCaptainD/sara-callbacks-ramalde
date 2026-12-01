@@ -792,11 +792,17 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     const n = document.getElementById(id);
     if (!n || !window.Plotly) return '';
     try {
-      await Plotly.relayout(n, { width: w, height: h, autosize: false, 'font.size': 11, 'xaxis.tickfont.size': 10, 'yaxis.tickfont.size': 10, 'legend.font.size': 10, 'margin.b': 70, 'margin.t': 44, 'margin.l': 58, 'margin.r': 24 });
-      const data = n.data || [];
-      const idx = data.map((t, i) => (t && t.text ? i : -1)).filter((i) => i >= 0);
-      if (idx.length) await Plotly.restyle(n, { 'textfont.size': 9 }, idx);
-      return await Plotly.toImage(n, { format: 'png', width: w, height: h, scale: 2 });
+      // Não mutar o gráfico principal: renderizar cópia para PDF
+      const clonar = (o) => JSON.parse(JSON.stringify(o || {}));
+      const data = (n.data || []).map((t) => Object.assign(clonar(t), { textfont: Object.assign(clonar(t && t.textfont), { size: 9 }) }));
+      const layout = clonar(n.layout || {});
+      layout.width = w; layout.height = h; layout.autosize = false;
+      layout.font = Object.assign(clonar(layout.font), { size: 11 });
+      layout.margin = Object.assign(clonar(layout.margin), { b: 70, t: 44, l: 58, r: 24 });
+      layout.xaxis = Object.assign(clonar(layout.xaxis), { tickfont: Object.assign(clonar(layout.xaxis && layout.xaxis.tickfont), { size: 10 }) });
+      layout.yaxis = Object.assign(clonar(layout.yaxis), { tickfont: Object.assign(clonar(layout.yaxis && layout.yaxis.tickfont), { size: 10 }) });
+      layout.legend = Object.assign(clonar(layout.legend), { font: Object.assign(clonar(layout.legend && layout.legend.font), { size: 10 }) });
+      return await Plotly.toImage({ data: data, layout: layout }, { format: 'png', width: w, height: h, scale: 2 });
     } catch (e) { return ''; }
   }
 
@@ -826,12 +832,12 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     const capturados = await Promise.all(charts.map(async (c) => [c.id, await capturarGrafico(c.id, c.w, c.h)]));
     for (const [id, img] of capturados) imgs[id] = img;
 
-    // Restaurar tema e layout original
+    // Restaurar tema original sem duplicar re-render; gráficos principais não foram mutados
     if (temaAnterior !== 'claro') {
       aplicarTema(temaAnterior);
-    } else {
-      renderPainel();
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     }
+    // capturarGrafico não muta gráficos; não precisa resize/render extra na restauração
 
     const d = DADOS;
     const periodo = d.periodo.min.toISOString().slice(0, 10) + ' — ' + d.periodo.max.toISOString().slice(0, 10);
